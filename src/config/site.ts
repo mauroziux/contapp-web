@@ -31,7 +31,7 @@ export const WHATSAPP_LINK = `https://wa.me/57${WHATSAPP.replace(/\D/g, '')}`;
  * ninguno al apagar el modo.
  */
 export const PENDIENTES = [
-  'Precios nuevos de los planes, qué incluye cada uno (facturas, usuarios y tiendas), si incluyen IVA y cuánto cuesta el certificado en el plan mensual.',
+  'Si los precios de los planes incluyen IVA.',
   'Detalle de «Te montamos la tienda»: qué incluye el montaje y en cuánto tiempo.',
   'Número de WhatsApp de ventas que abrirá el botón de la portada.',
   'Revisión del contador de la copy de facturación electrónica (qué se afirma ante la DIAN).',
@@ -43,9 +43,9 @@ export const PENDIENTES = [
  * significa "no se vende todavía": la aplicación rechaza la compra
  * (`PackService::buy`, `PriceList::pack`) y la landing no lo anuncia.
  *
- * Cuando el dueño fije el precio del usuario adicional o del paquete de
- * facturas, se escribe aquí y aparece solo en la página y en la aplicación
- * (la pantalla de `/suscripcion` ya lee los paquetes de la misma lista).
+ * Cuando el dueño fije un precio nuevo, se escribe aquí y aparece solo en la
+ * página y en la aplicación (la pantalla de `/suscripcion` ya lee los paquetes
+ * de la misma lista).
  */
 export type Adicional = {
   clave: string;
@@ -56,13 +56,17 @@ export type Adicional = {
 };
 
 export const ADICIONALES: Adicional[] = [
-  // Hoy en la lista: extra_store = 50.000 (la tarjeta de Franquicias ya lo dice).
+  // Lista v3: extra_store = 50.000 (la tarjeta de Franquicias ya lo dice).
   { clave: 'extra_store', nombre: 'Tienda adicional', detalle: 'Una tienda más en el mismo plan, con su inventario y su caja.', precioCop: 50000 },
-  // Hoy la lista los tiene en null: no son vendibles y no se anuncian.
-  // Precio del dueño (2026-12-02): 10.000 al mes. Vive en la lista v2 del
+  // Precio del dueño (2026-12-02): 10.000 al mes. Vive en las listas v2 y v3 del
   // billing; las suscripciones nuevas lo usan, las viejas solo al renovar.
   { clave: 'extra_user', nombre: 'Usuario adicional', detalle: 'Una persona más atendiendo o administrando.', precioCop: 10000 },
-  { clave: 'pack_facturas', nombre: 'Paquete de facturas electrónicas', detalle: 'Facturas extra para el mes, válidas 12 meses; cubren también el exceso ya emitido.', precioCop: null },
+  // Lista v3: 1.000 documentos por 10.000 (10 por factura). Válido 12 meses y
+  // cubre también el exceso ya emitido del mes en que se compra.
+  { clave: 'pack_facturas', nombre: 'Paquete de facturas electrónicas', detalle: '1.000 facturas extra, válidas 12 meses; cubren también el exceso ya emitido.', precioCop: 10000 },
+  // En el plan mensual se cobra aparte; en el anual va incluido. A la empresa le
+  // cuesta 59.000 al año (dueño, 2026-12-02).
+  { clave: 'certificado', nombre: 'Certificado de firma digital', detalle: 'Un año de firma digital ante la DIAN. Va incluido si pagas el plan anual.', precioCop: 150000 },
 ];
 
 /** Los que se pueden anunciar: los que tienen precio en la lista vigente. */
@@ -81,11 +85,11 @@ export type Plan = { id: string; nombre: string; para: string; mes: number; anio
 
 export const PLANES: Plan[] = [
   { id: 'emprendedor', nombre: 'Emprendedor', para: 'Para empezar con una tienda.', mes: 59000, anio: 590000,
-    incluye: ['1 tienda y 2 usuarios', 'Factura electrónica DIAN', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo'] },
+    incluye: ['1 tienda y 2 usuarios', 'Factura electrónica DIAN', 'Hasta 2.000 facturas al mes por tienda, sin costo aparte', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo'] },
   { id: 'empresarial', nombre: 'Empresarial', para: 'Para crecer con dos tiendas.', mes: 119000, anio: 1190000,
-    incluye: ['2 tiendas y 5 usuarios', 'Factura electrónica DIAN', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo y teléfono'] },
+    incluye: ['2 tiendas y 5 usuarios', 'Factura electrónica DIAN', 'Hasta 2.000 facturas al mes por tienda, sin costo aparte', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo y teléfono'] },
   { id: 'franquicias', nombre: 'Franquicias', para: 'Para varias tiendas.', mes: 179000, anio: 1790000,
-    incluye: ['3 tiendas (tienda adicional: $50.000)', 'Usuarios sin límite', 'Factura electrónica DIAN', 'Certificado de firma digital incluido en el plan anual', 'Soporte prioritario'] },
+    incluye: ['3 tiendas (tienda adicional: $50.000)', 'Usuarios sin límite', 'Factura electrónica DIAN', 'Hasta 2.000 facturas al mes por tienda, sin costo aparte', 'Certificado de firma digital incluido en el plan anual', 'Soporte prioritario'] },
 ];
 
 /** Preguntas frecuentes: las muestra la página y las lee Schema.org (FAQPage). */
