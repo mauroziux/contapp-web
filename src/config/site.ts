@@ -59,7 +59,9 @@ export const ADICIONALES: Adicional[] = [
   // Hoy en la lista: extra_store = 50.000 (la tarjeta de Franquicias ya lo dice).
   { clave: 'extra_store', nombre: 'Tienda adicional', detalle: 'Una tienda más en el mismo plan, con su inventario y su caja.', precioCop: 50000 },
   // Hoy la lista los tiene en null: no son vendibles y no se anuncian.
-  { clave: 'extra_user', nombre: 'Usuario adicional', detalle: 'Una persona más atendiendo o administrando.', precioCop: null },
+  // Precio del dueño (2026-12-02): 10.000 al mes. Vive en la lista v2 del
+  // billing; las suscripciones nuevas lo usan, las viejas solo al renovar.
+  { clave: 'extra_user', nombre: 'Usuario adicional', detalle: 'Una persona más atendiendo o administrando.', precioCop: 10000 },
   { clave: 'pack_facturas', nombre: 'Paquete de facturas electrónicas', detalle: 'Facturas extra para el mes, válidas 12 meses; cubren también el exceso ya emitido.', precioCop: null },
 ];
 
