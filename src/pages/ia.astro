@@ -1,0 +1,40 @@
+---
+import { BORRADOR } from '../config/site';
+import Base from '../layouts/Base.astro';
+import Factura from '../components/Factura.astro';
+import Secciones from '../components/Secciones.astro';
+
+// La versión B (IA primero) es material de revisión: publicada, no existe.
+if (!BORRADOR) {
+  return Astro.redirect('/', 308);
+}
+const registro = 'https://app.contapp.com.co/register?plan=emprendedor&period=monthly';
+---
+
+<Base version="b">
+  <section class="portada portada-ia">
+    <div class="portada-texto">
+      <p class="para-quien"><span class="pronto">Muy pronto</span> Inteligencia artificial para tu tienda de ropa y calzado</p>
+      <h1>Tómale foto a la factura. La compra se llena sola.</h1>
+      <p class="entrada">La IA de Contapp lee la factura de tu proveedor, reconoce tus productos y te ofrece crear los que faltan. Tú revisas y guardas.</p>
+      <div class="acciones">
+        <a class="boton" href="#montaje">Quiero que me monten la tienda</a>
+        <a class="enlace" href={registro}>Probar 15 días gratis</a>
+      </div>
+    </div>
+    <Factura />
+  </section>
+
+  <section class="ia-detalle">
+    <h2>Lo que hace la IA, sin exagerar</h2>
+    <dl>
+      <div><dt>Lee foto, PDF o el archivo XML</dt><dd>Llena número, fechas y valores de la compra o del gasto.</dd></div>
+      <div><dt>Busca tu proveedor</dt><dd>Si no está registrado, lo creas ahí mismo con los datos leídos.</dd></div>
+      <div><dt>Reconoce tus productos</dt><dd>Por código o por nombre. Los que no encuentra quedan señalados para crearlos.</dd></div>
+      <div><dt>Sugiere la categoría del gasto</dt><dd>Entre las categorías que ya tienes.</dd></div>
+      <div><dt>Tú tienes la última palabra</dt><dd>Marca lo que leyó con dudas y no guarda nada sin que lo revises.</dd></div>
+    </dl>
+  </section>
+
+  <Secciones />
+</Base>

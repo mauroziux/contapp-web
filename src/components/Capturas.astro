@@ -1,0 +1,66 @@
+---
+import { BORRADOR } from '../config/site';
+const { borrador = BORRADOR } = Astro.props;
+// Capturas reales del sistema (versión en pruebas) con datos de ejemplo.
+const vistas = [
+  { id: 'vender', pestana: 'Vender', titulo: 'Tu caja en una sola pantalla', texto: 'Buscas o escaneas, la prenda entra a la venta y ves el total con su IVA.', img: '/capturas/pos.jpg', ancho: 1511, alto: 812, alt: 'Pantalla de venta de Contapp con camisas en la cuadrícula y una venta con zapato, gorra y camisa' },
+  { id: 'cobrar', pestana: 'Cobrar', titulo: 'Cobra como te pague el cliente', texto: 'Efectivo, tarjetas o crédito, en uno o varios medios. Contapp calcula el cambio.', img: '/capturas/cobro.jpg', ancho: 788, alto: 458, alt: 'Ventana de pago de Contapp con los medios de pago y el cambio' },
+  { id: 'inventario', pestana: 'Inventario', titulo: 'Cada talla con su propia cantidad', texto: 'Abres un producto y ves cuántas unidades quedan de cada talla en cada tienda.', img: '/capturas/inventario.jpg', ancho: 1309, alto: 392, alt: 'Inventario de un zapato en Contapp con las cantidades de las tallas 38 a 42' },
+  { id: 'etiquetas', pestana: 'Etiquetas', titulo: 'Imprime las etiquetas que necesites', texto: 'Eliges el tamaño y cuántas copias de cada talla. Cada una lleva su código de barras.', img: '/capturas/etiquetas.jpg', ancho: 504, alto: 390, alt: 'Ventana de Contapp para imprimir etiquetas por talla en formato térmico' },
+];
+---
+
+<section class="capturas" id="sistema">
+  <h2>Así se ve el sistema</h2>
+  <div class="pestanas" role="tablist" aria-label="Pantallas del sistema">
+    {vistas.map((v, i) => (
+      <button type="button" role="tab" id={`tab-${v.id}`} aria-controls={`vista-${v.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{v.pestana}</button>
+    ))}
+  </div>
+  {vistas.map((v, i) => (
+    <figure role="tabpanel" id={`vista-${v.id}`} aria-labelledby={`tab-${v.id}`} hidden={i !== 0}>
+      <figcaption><strong>{v.titulo}</strong> <span>{v.texto}</span></figcaption>
+      <button type="button" class="marco" data-ampliar={v.img} data-alt={v.alt}>
+        <img src={v.img} alt={v.alt} width={v.ancho} height={v.alto} loading="lazy" decoding="async" style={`max-width:${Math.min(v.ancho, 1120)}px`} />
+        <span class="lupa">Ampliar</span>
+      </button>
+    </figure>
+  ))}
+  {borrador && <p class="nota-borrador">Por confirmar: son capturas de la versión nueva, que todavía está en pruebas. Deben publicarse cuando esa versión esté disponible para los clientes. Los datos y los dibujos de las prendas son de ejemplo.</p>}
+  <dialog class="visor" aria-label="Captura ampliada">
+    <form method="dialog"><button class="cerrar">Cerrar</button></form>
+    <div class="visor-caja"><img alt="" /></div>
+  </dialog>
+</section>
+
+<script>
+  const pestanas = Array.from(document.querySelectorAll<HTMLButtonElement>('.pestanas [role="tab"]'));
+  function elegir(activa: HTMLButtonElement) {
+    for (const p of pestanas) {
+      const si = p === activa;
+      p.setAttribute('aria-selected', String(si));
+      p.tabIndex = si ? 0 : -1;
+      document.getElementById(p.getAttribute('aria-controls')!)!.hidden = !si;
+    }
+  }
+  pestanas.forEach((p, i) => {
+    p.addEventListener('click', () => elegir(p));
+    p.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const otra = pestanas[(i + (e.key === 'ArrowRight' ? 1 : -1) + pestanas.length) % pestanas.length];
+      elegir(otra);
+      otra.focus();
+    });
+  });
+
+  const visor = document.querySelector<HTMLDialogElement>('.visor')!;
+  for (const marco of document.querySelectorAll<HTMLButtonElement>('[data-ampliar]')) {
+    marco.addEventListener('click', () => {
+      const img = visor.querySelector('img')!;
+      img.src = marco.dataset.ampliar!;
+      img.alt = marco.dataset.alt!;
+      visor.showModal();
+    });
+  }
+  visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+</script>

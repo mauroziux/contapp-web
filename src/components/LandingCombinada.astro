@@ -1,0 +1,42 @@
+---
+import Factura from './Factura.astro';
+import Matriz from './Matriz.astro';
+import Secciones from './Secciones.astro';
+import Capturas from './Capturas.astro';
+const registro = 'https://app.contapp.com.co/register?plan=emprendedor&period=monthly';
+---
+
+<section class="portada">
+  <div class="portada-texto">
+    <p class="para-quien">Para tiendas de ropa y calzado en Colombia</p>
+    <h1>Sabes qué talla y color te queda en cada tienda</h1>
+    <p class="entrada">Factura electrónicamente ante la DIAN desde la misma caja, mientras Contapp lleva tu inventario prenda por prenda e imprime tus etiquetas.</p>
+    <div class="acciones">
+      <a class="boton" href="#montaje">Quiero que me monten la tienda</a>
+      <a class="enlace" href={registro}>Probar 15 días gratis</a>
+    </div>
+    <a class="salto-ia" href="#con-ia"><span class="pronto">Muy pronto</span> Mira cómo la IA sube tu inventario desde la foto de una factura</a>
+  </div>
+  <Matriz />
+</section>
+
+<Capturas />
+
+<section class="historia" id="con-ia">
+  <p class="pronto">Muy pronto</p>
+  <h2>De la foto de la factura al inventario por talla</h2>
+  <p class="historia-entrada">Lee la factura, guarda la compra y mira cómo suben las casillas de la matriz.</p>
+  <div class="historia-escena">
+    <Factura />
+  </div>
+  <p class="volver"><a href="#inicio" id="ver-matriz">Ver la matriz</a></p>
+</section>
+
+<Secciones />
+
+<script>
+  // Tras guardar la compra, lleva a la persona a ver las casillas que subieron.
+  document.addEventListener('compra-guardada', () => {
+    setTimeout(() => document.getElementById('matriz')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 900);
+  });
+</script>
