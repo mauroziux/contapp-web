@@ -21,7 +21,3 @@
 
 /og-image.png
   Cache-Control: public, max-age=604800
-
-# Preview draft: never index it. Remove before promoting to production.
-/*
-  X-Robots-Tag: noindex, nofollow

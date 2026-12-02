@@ -75,3 +75,26 @@ const pesos = (cop: number) => '$' + cop.toLocaleString('es-CO');
 
 /** Precio listo para mostrar, o null si no se vende. */
 export const precioAdicional = (a: Adicional): string | null => (a.precioCop === null ? null : pesos(a.precioCop));
+
+/** Precios de los planes, tal como los cobra la aplicación hoy (lista v2). Un solo dato para la página y para Schema.org. */
+export type Plan = { id: string; nombre: string; para: string; mes: number; anio: number; incluye: string[] };
+
+export const PLANES: Plan[] = [
+  { id: 'emprendedor', nombre: 'Emprendedor', para: 'Para empezar con una tienda.', mes: 59000, anio: 590000,
+    incluye: ['1 tienda y 2 usuarios', 'Factura electrónica DIAN', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo'] },
+  { id: 'empresarial', nombre: 'Empresarial', para: 'Para crecer con dos tiendas.', mes: 119000, anio: 1190000,
+    incluye: ['2 tiendas y 5 usuarios', 'Factura electrónica DIAN', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo y teléfono'] },
+  { id: 'franquicias', nombre: 'Franquicias', para: 'Para varias tiendas.', mes: 179000, anio: 1790000,
+    incluye: ['3 tiendas (tienda adicional: $50.000)', 'Usuarios sin límite', 'Factura electrónica DIAN', 'Certificado de firma digital incluido en el plan anual', 'Soporte prioritario'] },
+];
+
+/** Preguntas frecuentes: las muestra la página y las lee Schema.org (FAQPage). */
+export const FAQ: ReadonlyArray<readonly [string, string]> = [
+  ['¿Cada talla y color tiene su propio inventario?', 'Sí. Cada combinación tiene su stock en cada tienda y su propio código de barras.'],
+  ['¿Qué impresora necesito para las etiquetas?', 'Imprimes desde el navegador en impresora térmica (50 × 25 mm o 40 × 30 mm) o en hojas carta y A4.'],
+  ['Mi proveedor no usa código de barras, ¿qué hago?', 'Contapp le genera uno a cada talla y color, listo para imprimir y escanear.'],
+  ['¿Y si un cliente cambia una prenda?', 'Haces una nota crédito. Puedes dejarla como saldo a favor del cliente para su próxima compra.'],
+  ['¿Estoy obligado a facturar electrónicamente?', 'Depende de tu negocio. En general lo están los responsables de IVA o de impuesto al consumo y quienes están en el Régimen Simple. Una persona natural no responsable de IVA suele quedar por fuera si cumple todos los requisitos, entre ellos no superar 3.500 UVT de ingresos al año. Confírmalo con tu contador.'],
+  ['¿Puedo probarlo antes de pagar?', 'Sí. Al registrarte tienes 15 días de prueba gratis.'],
+  ['¿Funciona sin internet?', 'No. Contapp funciona en la nube y necesita conexión.'],
+];

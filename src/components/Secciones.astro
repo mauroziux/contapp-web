@@ -1,5 +1,5 @@
 ---
-import { ADICIONALES_SIN_PRECIO, ADICIONALES_VENDIBLES, BORRADOR, WHATSAPP_LINK, precioAdicional } from '../config/site';
+import { ADICIONALES_SIN_PRECIO, ADICIONALES_VENDIBLES, BORRADOR, FAQ, PLANES, WHATSAPP_LINK, precioAdicional } from '../config/site';
 const { borrador = BORRADOR } = Astro.props;
 const pasos = [
   { titulo: 'Llega la mercancía', texto: 'Registras la compra y el inventario sube en la tienda que la recibe, talla por talla.' },
@@ -8,32 +8,11 @@ const pasos = [
   { titulo: 'Sabes qué reponer', texto: 'Ves lo que queda en cada tienda y trasladas de una a otra antes de perder la venta.' },
 ];
 
-const planes = [
-  {
-    id: 'emprendedor', nombre: 'Emprendedor', para: 'Una tienda que empieza', mes: 59000, anio: 590000,
-    incluye: ['1 tienda y 2 usuarios', 'Factura electrónica DIAN', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo'],
-  },
-  {
-    id: 'empresarial', nombre: 'Empresarial', para: 'Dos tiendas con equipo', mes: 119000, anio: 1190000, destacado: true,
-    incluye: ['2 tiendas y 5 usuarios', 'Factura electrónica DIAN', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo y teléfono'],
-  },
-  {
-    id: 'franquicias', nombre: 'Franquicias y cadenas', para: 'Tres tiendas o más', mes: 179000, anio: 1790000,
-    incluye: ['3 tiendas (tienda adicional: $50.000)', 'Usuarios sin límite', 'Factura electrónica DIAN', 'Certificado de firma digital incluido en el plan anual', 'Soporte prioritario'],
-  },
-];
+const planes = PLANES;
 const pesos = (n: number) => '$' + n.toLocaleString('es-CO');
 const registro = (plan: string, periodo: string) => `https://app.contapp.com.co/register?plan=${plan}&period=${periodo}`;
 
-const preguntas = [
-  ['¿Cada talla y color tiene su propio inventario?', 'Sí. Cada combinación tiene su stock en cada tienda y su propio código de barras.'],
-  ['¿Qué impresora necesito para las etiquetas?', 'Imprimes desde el navegador en impresora térmica (50 × 25 mm o 40 × 30 mm) o en hojas carta y A4.'],
-  ['Mi proveedor no usa código de barras, ¿qué hago?', 'Contapp le genera uno a cada talla y color, listo para imprimir y escanear.'],
-  ['¿Y si un cliente cambia una prenda?', 'Haces una nota crédito. Puedes dejarla como saldo a favor del cliente para su próxima compra.'],
-  ['¿Estoy obligado a facturar electrónicamente?', 'Depende de tu negocio. En general lo están los responsables de IVA o de impuesto al consumo y quienes están en el Régimen Simple. Una persona natural no responsable de IVA suele quedar por fuera si cumple todos los requisitos, entre ellos no superar 3.500 UVT de ingresos al año. Confírmalo con tu contador.'],
-  ['¿Puedo probarlo antes de pagar?', 'Sí. Al registrarte tienes 15 días de prueba gratis.'],
-  ['¿Funciona sin internet?', 'No. Contapp funciona en la nube y necesita conexión.'],
-];
+const preguntas = FAQ;
 ---
 
 <section class="como" id="como">
