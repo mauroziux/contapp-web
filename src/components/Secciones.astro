@@ -1,5 +1,5 @@
 ---
-import { BORRADOR, WHATSAPP_LINK } from '../config/site';
+import { ADICIONALES_SIN_PRECIO, ADICIONALES_VENDIBLES, BORRADOR, WHATSAPP_LINK, precioAdicional } from '../config/site';
 const { borrador = BORRADOR } = Astro.props;
 const pasos = [
   { titulo: 'Llega la mercancía', texto: 'Registras la compra y el inventario sube en la tienda que la recibe, talla por talla.' },
@@ -146,7 +146,28 @@ const preguntas = [
             </article>
           ))}
         </div>
-        {borrador && <p class="nota-borrador">Por confirmar: precios nuevos, qué incluye cada plan (facturas, usuarios y tiendas), si incluyen IVA y cuánto cuesta el certificado en el plan mensual.</p>}
+        {ADICIONALES_VENDIBLES.length > 0 && (
+          <div class="adicionales" id="adicionales">
+            <h3>Adicionales</h3>
+            <dl>
+              {ADICIONALES_VENDIBLES.map((a) => (
+                <div>
+                  <dt>{a.nombre}: {precioAdicional(a)}</dt>
+                  <dd>{a.detalle}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+        {borrador && (
+          <p class="nota-borrador">
+            Por confirmar: precios de los planes (los de hoy son los que cobra la aplicación), qué incluye cada plan
+            (facturas, usuarios y tiendas), si incluyen IVA y cuánto cuesta el certificado en el plan mensual.
+            {ADICIONALES_SIN_PRECIO.length > 0 && (
+              <> Sin precio todavía, así que no se anuncian: {ADICIONALES_SIN_PRECIO.map((a) => a.nombre.toLowerCase()).join(', ')}.</>
+            )}
+          </p>
+        )}
       </section>
 
       <section class="preguntas">

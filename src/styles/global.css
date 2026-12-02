@@ -333,3 +333,10 @@ button.boton:disabled { opacity: 0.6; cursor: default; }
 .dian-flujo li:not(:last-child)::after { content: ''; position: absolute; left: 1.15rem; top: 2.6rem; bottom: 0.2rem; width: 2px; background: #bcd2d5; }
 .dian-flujo p { color: #46595e; }
 @media (max-width: 62rem) { .dian { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 3rem; } }
+
+/* Adicionales: solo lo que hoy tiene precio en la lista de la aplicación. */
+.adicionales { max-width: 52rem; margin: 2rem auto 0; }
+.adicionales h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.adicionales dl { display: grid; gap: 0.5rem; }
+.adicionales dt { font-weight: 700; }
+.adicionales dd { margin: 0 0 0.5rem; opacity: 0.85; }

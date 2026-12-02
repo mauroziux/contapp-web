@@ -36,3 +36,40 @@ export const PENDIENTES = [
   'Número de WhatsApp de ventas que abrirá el botón de la portada.',
   'Revisión del contador de la copy de facturación electrónica (qué se afirma ante la DIAN).',
 ] as const;
+
+/**
+ * Lo que se puede comprar además del plan, con su precio **real** de la lista
+ * que la aplicación cobra hoy (billing_price_lists versión 1). Un precio `null`
+ * significa "no se vende todavía": la aplicación rechaza la compra
+ * (`PackService::buy`, `PriceList::pack`) y la landing no lo anuncia.
+ *
+ * Cuando el dueño fije el precio del usuario adicional o del paquete de
+ * facturas, se escribe aquí y aparece solo en la página y en la aplicación
+ * (la pantalla de `/suscripcion` ya lee los paquetes de la misma lista).
+ */
+export type Adicional = {
+  clave: string;
+  nombre: string;
+  detalle: string;
+  precioCop: number | null;
+  desde?: string;
+};
+
+export const ADICIONALES: Adicional[] = [
+  // Hoy en la lista: extra_store = 50.000 (la tarjeta de Franquicias ya lo dice).
+  { clave: 'extra_store', nombre: 'Tienda adicional', detalle: 'Una tienda más en el mismo plan, con su inventario y su caja.', precioCop: 50000 },
+  // Hoy la lista los tiene en null: no son vendibles y no se anuncian.
+  { clave: 'extra_user', nombre: 'Usuario adicional', detalle: 'Una persona más atendiendo o administrando.', precioCop: null },
+  { clave: 'pack_facturas', nombre: 'Paquete de facturas electrónicas', detalle: 'Facturas extra para el mes, válidas 12 meses; cubren también el exceso ya emitido.', precioCop: null },
+];
+
+/** Los que se pueden anunciar: los que tienen precio en la lista vigente. */
+export const ADICIONALES_VENDIBLES = ADICIONALES.filter((a) => a.precioCop !== null);
+
+/** Los que faltan por precio, para el aviso del borrador. */
+export const ADICIONALES_SIN_PRECIO = ADICIONALES.filter((a) => a.precioCop === null);
+
+const pesos = (cop: number) => '$' + cop.toLocaleString('es-CO');
+
+/** Precio listo para mostrar, o null si no se vende. */
+export const precioAdicional = (a: Adicional): string | null => (a.precioCop === null ? null : pesos(a.precioCop));
