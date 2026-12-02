@@ -8,8 +8,78 @@ const versiones = [
   { id: 'b', href: '/ia/', nombre: 'B. IA primero' },
   { id: 'c', href: '/combinada/', nombre: 'C. Combinada' },
 ];
+import { FAQ, PLANES } from '../config/site';
+
 const titulo = 'Contapp para tiendas de ropa y calzado: inventario por talla y color';
 const descripcion = 'Sistema POS para tiendas de ropa y calzado en Colombia: inventario por talla y color en cada tienda, etiquetas con código de barras y facturación electrónica.';
+
+// Datos estructurados para buscadores (Schema.org). Salen de las mismas cifras
+// que la página: si cambia un plan, cambian aquí. Las respuestas de las preguntas
+// frecuentes se toman de Secciones.astro para no mantener dos versiones.
+const precio = (cop: number) => ({ '@type': 'PriceSpecification', price: cop, priceCurrency: 'COP', valueAddedTaxIncluded: false });
+const planesSchema = PLANES.map((p) => ({ nombre: p.nombre, mensual: p.mes, anual: p.anio, descripcion: p.para }));
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://contapp.com.co/#organization',
+      name: 'Contapp',
+      url: 'https://contapp.com.co/',
+      logo: 'https://contapp.com.co/favicons/apple-touch-icon.png',
+      email: 'ventas@contapp.com.co',
+      telephone: '+57-314-553-5632',
+      address: { '@type': 'PostalAddress', addressLocality: 'Armenia', addressRegion: 'Quindío', addressCountry: 'CO' },
+      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'ventas@contapp.com.co', telephone: '+57-314-553-5632', availableLanguage: 'es' },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://contapp.com.co/#website',
+      url: 'https://contapp.com.co/',
+      name: 'Contapp',
+      inLanguage: 'es-CO',
+      publisher: { '@id': 'https://contapp.com.co/#organization' },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': 'https://contapp.com.co/#app',
+      name: 'Contapp',
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: 'Point of sale software',
+      operatingSystem: 'Web',
+      url: 'https://contapp.com.co/',
+      inLanguage: 'es-CO',
+      description: 'Sistema POS para tiendas de ropa y calzado en Colombia: inventario por talla y color en cada tienda, etiquetas con código de barras y facturación electrónica DIAN desde la misma venta.',
+      publisher: { '@id': 'https://contapp.com.co/#organization' },
+      offers: planesSchema.map((p) => ({
+        '@type': 'Offer',
+        name: `Plan ${p.nombre}`,
+        description: p.descripcion,
+        priceSpecification: precio(p.mensual),
+        unitPriceSpecification: { ...precio(p.mensual), unitCode: 'MON', billingIncrement: 1, minPrice: precio(p.mensual) },
+        areaServed: 'CO',
+        availability: 'https://schema.org/InStock',
+      })),
+      featureList: [
+        'Inventario por talla y color en cada tienda',
+        'Etiquetas con código de barras por talla y color',
+        'Facturación electrónica DIAN desde la venta',
+        'Traslados de inventario entre tiendas',
+        'Notas crédito electrónicas',
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': 'https://contapp.com.co/#faq',
+      inLanguage: 'es-CO',
+      mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Contapp', item: 'https://contapp.com.co/' }],
+    },
+  ],
+});
 ---
 
 <!doctype html>
@@ -29,6 +99,12 @@ const descripcion = 'Sistema POS para tiendas de ropa y calzado en Colombia: inv
     <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
     <meta name="theme-color" content="#0b4f5c" />
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content="https://contapp.com.co/og-image.png" />
+    <script type="application/ld+json" set:html={structuredData} />
     <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|figtree:400,500,600,700&display=swap" />
   </head>
   <body>

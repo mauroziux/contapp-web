@@ -340,3 +340,6 @@ button.boton:disabled { opacity: 0.6; cursor: default; }
 .adicionales dl { display: grid; gap: 0.5rem; }
 .adicionales dt { font-weight: 700; }
 .adicionales dd { margin: 0 0 0.5rem; opacity: 0.85; }
+
+.nota-certificado { text-align: center; font-size: 0.95rem; margin: 1.25rem auto 0; max-width: 52rem; }
+.incluye dd strong { font-weight: 700; }
