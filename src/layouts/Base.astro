@@ -16,8 +16,27 @@ const descripcion = 'Sistema POS para tiendas de ropa y calzado en Colombia: inv
 // Datos estructurados para buscadores (Schema.org). Salen de las mismas cifras
 // que la página: si cambia un plan, cambian aquí. Las respuestas de las preguntas
 // frecuentes se toman de Secciones.astro para no mantener dos versiones.
-const precio = (cop: number) => ({ '@type': 'PriceSpecification', price: cop, priceCurrency: 'COP', valueAddedTaxIncluded: false });
-const planesSchema = PLANES.map((p) => ({ nombre: p.nombre, mensual: p.mes, anual: p.anio, descripcion: p.para }));
+// Lo que Google realmente lee (Search Central, "Software app", verificado
+// 2026-12-02): `offers.price` y `offers.priceCurrency` van DIRECTO en el Offer;
+// un PriceSpecification anidado no cuenta. El rich result de "Software app"
+// exige además aggregateRating o review, y Contapp no tiene calificaciones
+// publicadas: inventarlas viola las políticas, así que aquí no se declara y el
+// rich result de app no se persigue. Lo que sí es elegible y honesto:
+// Organization (panel de conocimiento), WebSite y los tres planes como Offers.
+//
+// FAQPage se conserva como semántica para motores con IA (los lectores de la
+// página la usan), pero Google retiró su rich result en mayo de 2026.
+const planesSchema = PLANES.map((p) => ({
+  '@type': 'Offer',
+  name: `Plan ${p.nombre} (mensual)`,
+  description: p.para,
+  price: p.mes,
+  priceCurrency: 'COP',
+  availability: 'https://schema.org/InStock',
+  areaServed: 'CO',
+  url: 'https://contapp.com.co/#planes',
+  priceSpecification: { '@type': 'UnitPriceSpecification', price: p.mes, priceCurrency: 'COP', unitCode: 'MON', valueAddedTaxIncluded: false },
+}));
 const structuredData = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
@@ -27,10 +46,12 @@ const structuredData = JSON.stringify({
       name: 'Contapp',
       url: 'https://contapp.com.co/',
       logo: 'https://contapp.com.co/favicons/apple-touch-icon.png',
+      description: 'Sistema POS para tiendas de ropa y calzado en Colombia.',
       email: 'ventas@contapp.com.co',
       telephone: '+57-314-553-5632',
       address: { '@type': 'PostalAddress', addressLocality: 'Armenia', addressRegion: 'Quindío', addressCountry: 'CO' },
       contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'ventas@contapp.com.co', telephone: '+57-314-553-5632', availableLanguage: 'es' },
+      sameAs: ['https://app.contapp.com.co/'],
     },
     {
       '@type': 'WebSite',
@@ -41,25 +62,21 @@ const structuredData = JSON.stringify({
       publisher: { '@id': 'https://contapp.com.co/#organization' },
     },
     {
+      // SoftwareApplication es el tipo que Google documenta para "Software app";
+      // WebApplication es su subtipo. Se usa el que Google lee.
       '@type': 'SoftwareApplication',
       '@id': 'https://contapp.com.co/#app',
       name: 'Contapp',
       applicationCategory: 'BusinessApplication',
       applicationSubCategory: 'Point of sale software',
       operatingSystem: 'Web',
+      browserRequirements: 'Requires JavaScript',
       url: 'https://contapp.com.co/',
       inLanguage: 'es-CO',
       description: 'Sistema POS para tiendas de ropa y calzado en Colombia: inventario por talla y color en cada tienda, etiquetas con código de barras y facturación electrónica DIAN desde la misma venta.',
+      screenshot: 'https://contapp.com.co/capturas/pos.jpg',
       publisher: { '@id': 'https://contapp.com.co/#organization' },
-      offers: planesSchema.map((p) => ({
-        '@type': 'Offer',
-        name: `Plan ${p.nombre}`,
-        description: p.descripcion,
-        priceSpecification: precio(p.mensual),
-        unitPriceSpecification: { ...precio(p.mensual), unitCode: 'MON', billingIncrement: 1, minPrice: precio(p.mensual) },
-        areaServed: 'CO',
-        availability: 'https://schema.org/InStock',
-      })),
+      offers: planesSchema,
       featureList: [
         'Inventario por talla y color en cada tienda',
         'Etiquetas con código de barras por talla y color',
@@ -67,6 +84,14 @@ const structuredData = JSON.stringify({
         'Traslados de inventario entre tiendas',
         'Notas crédito electrónicas',
       ],
+    },
+    {
+      '@type': 'Product',
+      '@id': 'https://contapp.com.co/#planes',
+      name: 'Contapp: planes para tiendas de ropa y calzado',
+      description: 'Sistema POS con inventario por talla y color, etiquetas y factura electrónica DIAN, desde $59.000 al mes.',
+      brand: { '@id': 'https://contapp.com.co/#organization' },
+      offers: planesSchema,
     },
     {
       '@type': 'FAQPage',
