@@ -90,6 +90,7 @@ export const PLANES: Plan[] = [
 
 /** Preguntas frecuentes: las muestra la página y las lee Schema.org (FAQPage). */
 export const FAQ: ReadonlyArray<readonly [string, string]> = [
+  ['¿Sirve para una tienda de ropa con muchas tallas y colores?', 'Sí, es para eso. Cada talla y color es una variante con su propio stock, su código de barras y su etiqueta; el punto de venta te pregunta la talla al vender.'],
   ['¿Cada talla y color tiene su propio inventario?', 'Sí. Cada combinación tiene su stock en cada tienda y su propio código de barras.'],
   ['¿Qué impresora necesito para las etiquetas?', 'Imprimes desde el navegador en impresora térmica (50 × 25 mm o 40 × 30 mm) o en hojas carta y A4.'],
   ['Mi proveedor no usa código de barras, ¿qué hago?', 'Contapp le genera uno a cada talla y color, listo para imprimir y escanear.'],

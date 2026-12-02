@@ -46,8 +46,8 @@ const preguntas = FAQ;
 
       <section class="dian" id="factura-electronica">
         <div class="dian-texto">
-          <h2>Factura electrónica DIAN desde la misma venta</h2>
-          <p>Si tu negocio está obligado a facturar electrónicamente, Contapp envía la factura a la DIAN con los datos de la venta. No la digitas dos veces en otro programa.</p>
+          <h2>La factura sale sola, en la misma venta</h2>
+          <p>Terminas de cobrar y la factura ya va a la DIAN, con los datos de la venta. No vuelves a digitarla en otro programa ni al final del día. Las notas crédito también van electrónicas.</p>
           <p class="dian-precio">En los planes anuales, el certificado de firma digital está incluido. <a href="#planes">Ver planes</a></p>
           {borrador && (
             <ul class="pendientes oscuros" aria-label="Pendiente por confirmar">
@@ -92,12 +92,12 @@ const preguntas = FAQ;
       <section class="incluye">
         <h2>Lo que una tienda de ropa usa todos los días</h2>
         <dl>
-          <div><dt>Inventario por talla y color</dt><dd>Cada combinación con su stock en cada tienda, y traslados entre ellas.</dd></div>
-          <div><dt>Búsqueda como hablas</dt><dd>Escribe "camisa negra m" y aparece, sin importar el orden ni las tildes.</dd></div>
-          <div><dt>Etiquetas con código de barras</dt><dd>Las imprimes con talla, color y precio, y las escaneas al vender.</dd></div>
-          <div><dt>Compras y gastos</dt><dd>Sabes cuánto te costó cada prenda y en qué se va la plata.</dd></div>
-          <div><dt>Caja y créditos</dt><dd>Cierre de caja, ventas a crédito y saldos de tus clientes.</dd></div>
-          <div><dt>Varios usuarios</dt><dd>Cada vendedor entra con su usuario y ves lo que se mueve en cada tienda.</dd></div>
+          <div><dt>Inventario por talla y color</dt><dd>Ves lo que queda de cada talla en cada tienda y pasas prenda de una a otra sin planilla.</dd></div>
+          <div><dt>Búsqueda como hablas</dt><dd><strong>Escribe <em>camisa negra m</em> y aparece.</strong> Sin códigos, sin orden, sin tildes.</dd></div>
+          <div><dt>Etiquetas con código de barras</dt><dd>Si tu proveedor no trae código, Contapp le pone uno a cada talla y lo imprimes en el acto.</dd></div>
+          <div><dt>Compras y gastos</dt><dd>Sabes cuánto te costó cada prenda y en qué se fue la plata del mes.</dd></div>
+          <div><dt>Caja y créditos</dt><dd>Cuadras la caja al cerrar y sabes quién te debe y cuánto, sin cuaderno.</dd></div>
+          <div><dt>Varios usuarios incluidos</dt><dd>Cada vendedor con su usuario: sabes quién vendió qué y en qué tienda.</dd></div>
         </dl>
       </section>
 
@@ -107,7 +107,7 @@ const preguntas = FAQ;
         <div class="planes-cabeza">
           <div>
             <h2>Planes</h2>
-            <p class="prueba">Empiezas con 15 días de prueba gratis.</p>
+            <p class="prueba">Tallas y colores, etiquetas y factura DIAN incluidos en todos los planes, sin módulos aparte. Empiezas con 15 días de prueba gratis.</p>
           </div>
           <div class="periodo" role="group" aria-label="Forma de pago">
             <button type="button" data-periodo="mes" aria-pressed="true">Mensual</button>
@@ -125,6 +125,7 @@ const preguntas = FAQ;
             </article>
           ))}
         </div>
+        <p class="nota-certificado">El certificado de firma digital va incluido en los planes anuales (aparta unos $150.000 al año).</p>
         {ADICIONALES_VENDIBLES.length > 0 && (
           <div class="adicionales" id="adicionales">
             <h3>Adicionales</h3>
