@@ -30,6 +30,12 @@ jobs:
         run: npm ci
 
       - name: Build
+        # Publicable por defecto: sin banner de borrador, sin selector de
+        # versiones y sin noindex. Un preview en borrador se fuerza con la
+        # variable de repositorio PUBLIC_BORRADOR=1 (Settings → Variables).
+        env:
+          PUBLIC_BORRADOR: ${{ vars.PUBLIC_BORRADOR || '0' }}
+          PUBLIC_WHATSAPP: ${{ vars.PUBLIC_WHATSAPP }}
         run: npm run build
 
       - name: Deploy to Cloudflare Pages

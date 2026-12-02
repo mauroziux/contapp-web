@@ -11,8 +11,13 @@
  */
 export const BORRADOR = import.meta.env.PUBLIC_BORRADOR !== '0';
 
-/** WhatsApp de ventas (el que ya publica el footer hoy). Sobrescribible al compilar. */
-export const WHATSAPP = (import.meta.env.PUBLIC_WHATSAPP as string | undefined) ?? '3145535632';
+/**
+ * WhatsApp de ventas (el que ya publica el footer hoy). Sobrescribible al
+ * compilar con `PUBLIC_WHATSAPP`; una variable vacía cuenta como no definida,
+ * porque el workflow la pasa siempre y `?? ` no cae en cadena vacía.
+ */
+const WHATSAPP_ENV = ((import.meta.env.PUBLIC_WHATSAPP as string | undefined) ?? '').trim();
+export const WHATSAPP = WHATSAPP_ENV === '' ? '3145535632' : WHATSAPP_ENV;
 
 /** Número listo para un enlace `wa.me` (solo dígitos, con indicativo de Colombia). */
 export const WHATSAPP_LINK = `https://wa.me/57${WHATSAPP.replace(/\D/g, '')}`;
