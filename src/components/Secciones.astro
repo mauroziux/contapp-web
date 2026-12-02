@@ -125,7 +125,7 @@ const preguntas = FAQ;
             </article>
           ))}
         </div>
-        <p class="nota-certificado">El certificado de firma digital va incluido en los planes anuales (aparta unos $150.000 al año).</p>
+        <p class="nota-certificado">El certificado de firma digital va incluido en los planes anuales. En el plan mensual se cobra aparte: $150.000 al año.</p>
         {ADICIONALES_VENDIBLES.length > 0 && (
           <div class="adicionales" id="adicionales">
             <h3>Adicionales</h3>
@@ -141,8 +141,7 @@ const preguntas = FAQ;
         )}
         {borrador && (
           <p class="nota-borrador">
-            Por confirmar: precios de los planes (los de hoy son los que cobra la aplicación), qué incluye cada plan
-            (facturas, usuarios y tiendas), si incluyen IVA y cuánto cuesta el certificado en el plan mensual.
+            Por confirmar: si los precios de los planes incluyen IVA.
             {ADICIONALES_SIN_PRECIO.length > 0 && (
               <> Sin precio todavía, así que no se anuncian: {ADICIONALES_SIN_PRECIO.map((a) => a.nombre.toLowerCase()).join(', ')}.</>
             )}
