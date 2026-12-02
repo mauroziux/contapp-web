@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Matriz from '../components/Matriz.astro';
+import Secciones from '../components/Secciones.astro';
+import LandingCombinada from '../components/LandingCombinada.astro';
+import { BORRADOR } from '../config/site';
+const registro = 'https://app.contapp.com.co/register?plan=emprendedor&period=monthly';
+---
+
+{/* Publicable: la portada es la versión que aprobó el dueño (la combinada). En
+    borrador se sigue viendo la A, que es la que se está revisando. */}
+{BORRADOR ? (
+<Base version="a">
+  <section class="portada">
+    <div class="portada-texto">
+      <p class="para-quien">Para tiendas de ropa y calzado en Colombia</p>
+      <h1>Sabes qué talla y color te queda en cada tienda</h1>
+      <p class="entrada">Factura electrónicamente ante la DIAN desde la misma caja, mientras Contapp lleva tu inventario prenda por prenda e imprime tus etiquetas.</p>
+      <div class="acciones">
+        <a class="boton" href="#montaje">Quiero que me monten la tienda</a>
+        <a class="enlace" href={registro}>Probar 15 días gratis</a>
+      </div>
+    </div>
+    <Matriz />
+  </section>
+
+  <Secciones>
+    <section class="ia" slot="ia">
+      <p class="pronto">Muy pronto</p>
+      <h2>Tómale foto a la factura de tu proveedor</h2>
+      <p>La inteligencia artificial de Contapp leerá la foto o el PDF y llenará la compra: proveedor, valores y los productos que reconozca. Tú revisas antes de guardar.</p>
+    </section>
+  </Secciones>
+</Base>
+) : (
+<Base version="c">
+  <LandingCombinada />
+</Base>
+)}

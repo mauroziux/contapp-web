@@ -1,0 +1,164 @@
+---
+// Demostración con datos ficticios de lo que hace "Leer factura": lee, llena la
+// compra, reconoce productos por su código y deja crear los que no existen.
+// No guarda nada ni llama a ningún servicio.
+const lineas = [
+  { codigo: '2900000000087', texto: 'Camisa polo básica negra M', cantidad: 12, costo: 28000, producto: 'Camisa polo básica · Negro · M', fila: 1, col: 1 },
+  { codigo: '2900000000063', texto: 'Camisa polo básica blanca L', cantidad: 8, costo: 28000, producto: 'Camisa polo básica · Blanco · L', fila: 0, col: 2 },
+  { codigo: 'LM-JEAN-32', texto: 'Jean clásico talla 32', cantidad: 6, costo: 45000, producto: null, fila: -1, col: -1 },
+];
+const pesos = (n: number) => '$' + n.toLocaleString('es-CO');
+const subtotal = lineas.reduce((s, l) => s + l.cantidad * l.costo, 0);
+const iva = Math.round(subtotal * 0.19);
+---
+
+<div class="demo" id="demo-factura">
+  <div class="papel" aria-label="Factura de ejemplo de un proveedor">
+    <p class="papel-emisor" data-leer="proveedor"><strong>Confecciones La Montaña S.A.S.</strong><br />Proveedor de ejemplo</p>
+    <p class="papel-numero" data-leer="numero">Factura LM-0482<br />30/11/2026</p>
+    <table>
+      <tbody>
+        {lineas.map((l, i) => (
+          <tr data-leer={`linea-${i}`}><td>{l.texto}<small>{l.codigo}</small></td><td>{l.cantidad}</td><td>{pesos(l.costo)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="papel-total" data-leer="total">IVA 19 %: {pesos(iva)}<br /><strong>Total: {pesos(subtotal + iva)}</strong></p>
+    <span class="escaner" aria-hidden="true"></span>
+  </div>
+
+  <div class="compra">
+    <div class="compra-cabeza">
+      <h2>Nueva compra</h2>
+      <button type="button" class="boton chico" id="leer">Leer factura</button>
+    </div>
+    <p class="estado" id="estado" aria-live="polite">Toca "Leer factura" y mira cómo se llena la compra.</p>
+    <div class="campos">
+      <div><span>Proveedor</span><output data-campo="proveedor"></output></div>
+      <div><span>Factura</span><output data-campo="numero"></output></div>
+    </div>
+    <ul class="filas">
+      {lineas.map((l, i) => (
+        <li data-campo={`linea-${i}`} data-fila={l.fila} data-col={l.col} data-cantidad={l.cantidad} hidden>
+          <span class="nombre">{l.producto ?? l.texto}</span>
+          <span class="cant">{l.cantidad} × {pesos(l.costo)}</span>
+          {l.producto ? <span class="ok">Producto reconocido</span> : <button type="button" class="crear">Crear producto</button>}
+        </li>
+      ))}
+    </ul>
+    <div class="compra-pie">
+      <output data-campo="total"></output>
+      <button type="button" class="guardar" id="guardar" disabled>Guardar compra</button>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ total: pesos(subtotal + iva) }}>
+  const demo = document.getElementById('demo-factura');
+  const estado = document.getElementById('estado');
+  const leer = document.getElementById('leer');
+  const guardar = document.getElementById('guardar');
+  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const espera = (ms) => new Promise((r) => setTimeout(r, sinMovimiento ? 0 : ms));
+  const campo = (n) => demo.querySelector(`[data-campo="${n}"]`);
+  const originales = Array.from(demo.querySelectorAll('.filas li')).map((li) => li.innerHTML);
+  let ocupado = false;
+
+  function enlazarCrear() {
+    for (const boton of demo.querySelectorAll('.crear')) {
+      boton.addEventListener('click', () => {
+        const li = boton.closest('li');
+        boton.outerHTML = '<span class="ok">Creado y agregado</span>';
+        li.classList.remove('falta');
+        estado.textContent = 'Producto creado con la cantidad y el costo de la factura.';
+      });
+    }
+  }
+
+  function limpiar() {
+    demo.classList.remove('leyendo', 'guardada');
+    demo.querySelectorAll('.marcado').forEach((x) => x.classList.remove('marcado'));
+    demo.querySelectorAll('output').forEach((o) => (o.textContent = ''));
+    demo.querySelectorAll('.filas li').forEach((li, i) => { li.hidden = true; li.innerHTML = originales[i]; li.classList.remove('falta'); });
+    guardar.disabled = true;
+    enlazarCrear();
+  }
+
+  // El dato "viaja" desde la línea de la factura hasta su campo en la compra.
+  async function volar(origen, destino) {
+    if (sinMovimiento || !origen.animate) return;
+    const a = origen.getBoundingClientRect();
+    const b = destino.getBoundingClientRect();
+    if (!a.width || !b.width) return;
+    const ficha = document.createElement('span');
+    ficha.className = 'dato-viajero';
+    ficha.setAttribute('aria-hidden', 'true');
+    ficha.textContent = (origen.querySelector('td') ?? origen).firstChild?.textContent?.trim() || origen.textContent.trim().slice(0, 28);
+    ficha.style.left = `${a.left}px`;
+    ficha.style.top = `${a.top}px`;
+    document.body.appendChild(ficha);
+    try {
+      await ficha.animate(
+        [
+          { transform: 'translate(0, 0) scale(1)', opacity: 0.2 },
+          { transform: `translate(${(b.left - a.left) * 0.5}px, ${(b.top - a.top) * 0.5 - 24}px) scale(1.08)`, opacity: 1, offset: 0.5 },
+          { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(0.96)`, opacity: 0.35 },
+        ],
+        { duration: 620, easing: 'cubic-bezier(.4,.1,.2,1)' },
+      ).finished;
+    } finally {
+      ficha.remove();
+    }
+  }
+
+  async function paso(nombre, rellenar) {
+    const origen = demo.querySelector(`[data-leer="${nombre}"]`);
+    origen.classList.add('marcado');
+    await espera(180);
+    // Una línea oculta no tiene posición: el dato vuela hacia la lista.
+    const destino = campo(nombre).hidden ? demo.querySelector('.filas') : campo(nombre);
+    await volar(origen, destino);
+    rellenar();
+    const llegado = campo(nombre).closest('div, li') ?? campo(nombre);
+    llegado.classList.remove('recibido');
+    void llegado.offsetWidth;
+    llegado.classList.add('recibido');
+  }
+
+  leer.addEventListener('click', async () => {
+    if (ocupado) return;
+    ocupado = true; leer.disabled = true;
+    limpiar();
+    demo.classList.add('leyendo');
+    estado.textContent = 'Leyendo la factura…';
+    await paso('proveedor', () => (campo('proveedor').textContent = 'Confecciones La Montaña'));
+    await paso('numero', () => (campo('numero').textContent = 'LM-0482 · 30/11/2026'));
+    for (let i = 0; i < 3; i++) {
+      await paso(`linea-${i}`, () => {
+        const li = campo(`linea-${i}`);
+        li.hidden = false;
+        if (li.querySelector('.crear')) li.classList.add('falta');
+      });
+    }
+    await paso('total', () => (campo('total').textContent = `Total ${total}`));
+    demo.classList.remove('leyendo');
+    estado.textContent = 'Factura leída. Revisa los datos: nada se guarda hasta que tú lo digas.';
+    guardar.disabled = false; leer.disabled = false; leer.textContent = 'Repetir';
+    ocupado = false;
+  });
+
+  guardar.addEventListener('click', () => {
+    const entradas = Array.from(demo.querySelectorAll('.filas li'))
+      .filter((li) => Number(li.dataset.fila) >= 0)
+      .map((li) => ({ fila: Number(li.dataset.fila), col: Number(li.dataset.col), cantidad: Number(li.dataset.cantidad) }));
+    const pendientes = demo.querySelectorAll('.crear').length;
+    guardar.disabled = true;
+    demo.classList.add('guardada');
+    estado.textContent = pendientes
+      ? 'Compra guardada con los productos reconocidos. El que falta no entró al inventario.'
+      : 'Compra guardada: el inventario ya subió.';
+    document.dispatchEvent(new CustomEvent('compra-guardada', { detail: entradas }));
+  });
+
+  enlazarCrear();
+</script>

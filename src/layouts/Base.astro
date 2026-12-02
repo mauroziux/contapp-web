@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { BORRADOR, PENDIENTES } from '../config/site';
+interface Props { version: 'a' | 'b' | 'c' }
+const { version } = Astro.props;
+const versiones = [
+  { id: 'a', href: '/', nombre: 'A. Tallas y colores' },
+  { id: 'b', href: '/ia/', nombre: 'B. IA primero' },
+  { id: 'c', href: '/combinada/', nombre: 'C. Combinada' },
+];
+const titulo = 'Contapp para tiendas de ropa y calzado: inventario por talla y color';
+const descripcion = 'Sistema POS para tiendas de ropa y calzado en Colombia: inventario por talla y color en cada tienda, etiquetas con código de barras y facturación electrónica.';
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {BORRADOR && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href="https://contapp.com.co/" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content="https://contapp.com.co/og-image.png" />
+    <meta property="og:locale" content="es_CO" />
+    <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b4f5c" />
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|figtree:400,500,600,700&display=swap" />
+  </head>
+  <body>
+    {BORRADOR && (
+      <div class="borrador">
+        <span>Borrador para revisión. Las cifras son de ejemplo.</span>
+        <nav aria-label="Versiones del borrador">
+          {versiones.map((v) => <a href={v.href} aria-current={v.id === version ? 'page' : undefined}>{v.nombre}</a>)}
+        </nav>
+        <ul class="pendientes">
+          {PENDIENTES.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    )}
+
+    <header class="barra">
+      <a class="marca" href="#inicio"><img src="https://static.contapp.com.co/contapp-web/logo.webp" alt="Contapp" width="136" height="50" /></a>
+      <nav aria-label="Principal">
+        <a href="#como">Cómo funciona</a>
+        <a href="#factura-electronica">Factura electrónica</a>
+        <a href="#planes">Planes</a>
+        <a href="https://app.contapp.com.co/login">Ingresar</a>
+        <a class="boton chico" href="#montaje">Pedir montaje</a>
+      </nav>
+    </header>
+
+    <main id="inicio">
+      <slot />
+    </main>
+
+    <footer>
+      <img src="https://static.contapp.com.co/contapp-web/logo.webp" alt="Contapp" width="136" height="50" loading="lazy" />
+      <p><a href="mailto:ventas@contapp.com.co">ventas@contapp.com.co</a><br />314 553 5632<br />Armenia, Quindío</p>
+      <p><a href="https://app.contapp.com.co/login">Ingresar a Contapp</a></p>
+    </footer>
+  </body>
+</html>

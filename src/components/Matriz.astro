@@ -1,0 +1,217 @@
+---
+const tallas = ['S', 'M', 'L', 'XL'];
+const colores = [
+  { nombre: 'Blanco', hex: '#ffffff' },
+  { nombre: 'Negro', hex: '#16191d' },
+  { nombre: 'Verde oliva', hex: '#6b7a3a' },
+];
+---
+
+<div class="matriz" id="matriz">
+  <div class="matriz-cabeza">
+    <div>
+      <h2>Camisa polo básica</h2>
+      <p>Toca una casilla para vender una unidad.</p>
+    </div>
+    <div class="tiendas" role="group" aria-label="Tienda">
+      <button type="button" data-tienda="0" aria-pressed="true">Centro</button>
+      <button type="button" data-tienda="1" aria-pressed="false">Unicentro</button>
+    </div>
+  </div>
+  <table>
+    <thead>
+      <tr><th scope="col"><span class="oculto">Color</span></th>{tallas.map((t) => <th scope="col">{t}</th>)}</tr>
+    </thead>
+    <tbody>
+      {colores.map((c, i) => (
+        <tr>
+          <th scope="row"><span class="muestra" style={`background:${c.hex}`}></span>{c.nombre}</th>
+          {tallas.map((t, j) => (<td><button type="button" class="celda" data-fila={i} data-col={j} data-color={c.nombre} data-talla={t}>0</button></td>))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <div class="pie-matriz">
+    <p class="aviso" id="aviso" aria-live="polite">En rojo: tallas que se están acabando.</p>
+    <div class="controles">
+      <button type="button" class="reiniciar" id="pausar" hidden>Pausar demostración</button>
+      <button type="button" class="reiniciar" id="reiniciar">Volver a empezar</button>
+    </div>
+  </div>
+  <span class="toque" id="toque" aria-hidden="true"></span>
+  <div class="etiqueta" aria-hidden="true">
+    <span class="ojal"></span>
+    <strong>Camisa polo básica</strong>
+    <span class="variante"><b id="et-talla">M</b><span id="et-color">Negro</span></span>
+    <span class="barras" id="et-barras"></span>
+    <span class="codigo" id="et-codigo">2900000000087</span>
+    <span class="precio">$59.900</span>
+  </div>
+</div>
+
+<script>
+      // Matriz de ejemplo: datos ilustrativos, no vienen de ninguna tienda real.
+      const inicial = [
+        [[6, 9, 7, 3], [8, 12, 5, 2], [4, 2, 6, 1]],
+        [[3, 1, 4, 5], [2, 6, 8, 4], [0, 5, 3, 2]],
+      ];
+      let stock = structuredClone(inicial);
+      let tienda = 0;
+      const nombres = ['Centro', 'Unicentro'];
+      const celdas = Array.from(document.querySelectorAll<HTMLButtonElement>('.celda'));
+      const aviso = document.getElementById('aviso')!;
+
+      function pintarBarras(codigo: string) {
+        const barras = document.getElementById('et-barras')!;
+        barras.innerHTML = '';
+        for (const [i, d] of Array.from(codigo + codigo).entries()) {
+          const b = document.createElement('i');
+          b.style.width = `${1 + ((Number(d) + i) % 3)}px`;
+          barras.appendChild(b);
+        }
+      }
+
+      function pintar() {
+        for (const c of celdas) {
+          const n = stock[tienda][Number(c.dataset.fila)][Number(c.dataset.col)];
+          c.textContent = String(n);
+          c.classList.toggle('pocas', n > 0 && n <= 2);
+          c.classList.toggle('agotada', n === 0);
+          c.setAttribute('aria-label', `${c.dataset.color}, talla ${c.dataset.talla}: ${n} unidades. Vender una`);
+        }
+      }
+
+      for (const c of celdas) {
+        c.addEventListener('click', () => {
+          const f = Number(c.dataset.fila), k = Number(c.dataset.col);
+          const talla = c.dataset.talla!, color = c.dataset.color!;
+          const codigo = `29000000000${f}${k}`;
+          document.getElementById('et-talla')!.textContent = talla;
+          document.getElementById('et-color')!.textContent = color;
+          document.getElementById('et-codigo')!.textContent = codigo;
+          pintarBarras(codigo);
+          reanimar(document.querySelector('.etiqueta')!, 'balanceo');
+          if (stock[tienda][f][k] === 0) {
+            const otra = 1 - tienda;
+            aviso.textContent = stock[otra][f][k] > 0
+              ? `No queda en ${nombres[tienda]}, pero hay ${stock[otra][f][k]} en ${nombres[otra]}.`
+              : 'Agotada en las dos tiendas: toca reponer.';
+            return;
+          }
+          stock[tienda][f][k]--;
+          pintar();
+          reanimar(c, 'vendida');
+          const q = stock[tienda][f][k];
+          aviso.textContent = `Vendiste ${color} talla ${talla}. ${q === 0 ? 'Se agotó en esta tienda.' : `Quedan ${q} en ${nombres[tienda]}.`}`;
+        });
+      }
+
+      for (const b of document.querySelectorAll<HTMLButtonElement>('[data-tienda]')) {
+        b.addEventListener('click', () => {
+          tienda = Number(b.dataset.tienda);
+          document.querySelectorAll('[data-tienda]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+          aviso.textContent = `Inventario de ${nombres[tienda]}.`;
+          pintar();
+        });
+      }
+
+      document.getElementById('reiniciar')!.addEventListener('click', () => {
+        stock = structuredClone(inicial);
+        aviso.textContent = 'En rojo: tallas que se están acabando.';
+        pintar();
+      });
+
+      // La compra leída por la IA (versión combinada) sube el stock de la tienda Centro.
+      document.addEventListener('compra-guardada', (e) => {
+        const entradas = (e as CustomEvent<{ fila: number; col: number; cantidad: number }[]>).detail;
+        tienda = 0;
+        document.querySelectorAll('[data-tienda]').forEach((x) => x.setAttribute('aria-pressed', String((x as HTMLElement).dataset.tienda === '0')));
+        for (const x of entradas) stock[0][x.fila][x.col] += x.cantidad;
+        pintar();
+        for (const x of entradas) {
+          const celda = celdas.find((c) => Number(c.dataset.fila) === x.fila && Number(c.dataset.col) === x.col)!;
+          celda.classList.add('entrada-nueva');
+          setTimeout(() => celda.classList.remove('entrada-nueva'), 6000);
+        }
+        aviso.textContent = `Entró la compra: ${entradas.map((x) => `+${x.cantidad}`).join(', ')} en Centro.`;
+      });
+
+      pintar();
+      pintarBarras('2900000000011');
+
+      // ── La matriz se muestra sola ──────────────────────────────────────────
+      // Un "dedo" vende unas pocas unidades y se detiene: al primer gesto de la
+      // persona, con "Pausar" o al terminar la serie. Nunca con movimiento reducido.
+      function reanimar(el: Element, clase: string) {
+        el.classList.remove(clase);
+        void (el as HTMLElement).offsetWidth;
+        el.classList.add(clase);
+      }
+
+      const matriz = document.getElementById('matriz')!;
+      const toque = document.getElementById('toque')!;
+      const pausar = document.getElementById('pausar') as HTMLButtonElement;
+      const guion: [number, number][] = [[1, 1], [1, 3], [0, 0], [1, 3], [2, 1], [0, 2]];
+      let paso = 0;
+      let reloj: number | undefined;
+      let enAutomatico = false;
+      let visible = false;
+      let descartada = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function detener(para = false) {
+        window.clearTimeout(reloj);
+        toque.classList.remove('visible', 'presiona');
+        aviso.setAttribute('aria-live', 'polite');
+        if (para) {
+          descartada = true;
+          pausar.hidden = true;
+        }
+      }
+
+      function siguiente() {
+        if (descartada || !visible) return;
+        if (paso >= guion.length) {
+          detener(true);
+          aviso.textContent = 'Ahora tú: toca cualquier casilla.';
+          return;
+        }
+        const [f, k] = guion[paso];
+        const celda = celdas.find((c) => Number(c.dataset.fila) === f && Number(c.dataset.col) === k)!;
+        const base = matriz.getBoundingClientRect();
+        const r = celda.getBoundingClientRect();
+        toque.style.transform = `translate(${r.left - base.left + r.width / 2}px, ${r.top - base.top + r.height / 2}px)`;
+        toque.classList.add('visible');
+        reloj = window.setTimeout(() => {
+          if (descartada || !visible) return;
+          toque.classList.add('presiona');
+          enAutomatico = true;
+          celda.click();
+          enAutomatico = false;
+          paso++;
+          reloj = window.setTimeout(() => {
+            toque.classList.remove('presiona');
+            siguiente();
+          }, 1500);
+        }, 750);
+      }
+
+      // Cualquier gesto real de la persona detiene la demostración para siempre.
+      for (const tipo of ['pointerdown', 'keydown'] as const) {
+        matriz.addEventListener(tipo, () => detener(true));
+      }
+      matriz.addEventListener('click', () => { if (!enAutomatico) detener(true); });
+      pausar.addEventListener('click', () => detener(true));
+      document.addEventListener('compra-guardada', () => detener(true));
+
+      new IntersectionObserver(([entrada]) => {
+        visible = entrada.isIntersecting;
+        window.clearTimeout(reloj);
+        if (visible && !descartada) {
+          pausar.hidden = false;
+          aviso.setAttribute('aria-live', 'off');
+          reloj = window.setTimeout(siguiente, 1400);
+        } else {
+          toque.classList.remove('visible', 'presiona');
+        }
+      }, { threshold: 0.6 }).observe(matriz);
+</script>
