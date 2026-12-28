@@ -23,6 +23,27 @@ export const WHATSAPP = WHATSAPP_ENV === '' ? '3145535632' : WHATSAPP_ENV;
 export const WHATSAPP_LINK = `https://wa.me/57${WHATSAPP.replace(/\D/g, '')}`;
 
 /**
+ * Medición de la publicidad: píxel de Meta y Google Analytics 4.
+ *
+ * Son identificadores públicos, no claves. Se definen al compilar con
+ * `PUBLIC_META_PIXEL_ID` (solo dígitos) y `PUBLIC_GA4_ID` (`G-…`), que el
+ * workflow toma de las variables del repositorio. Sin ninguno, la página no
+ * muestra el aviso de cookies ni carga nada de terceros. En borrador tampoco:
+ * las visitas de revisión no son visitas.
+ *
+ * Un valor con otro formato detiene la compilación: publicado así no mediría
+ * nada y nadie se enteraría.
+ */
+const idMedicion = (nombre: string, valor: string | undefined, formato: RegExp): string => {
+  const id = (valor ?? '').trim();
+  if (id !== '' && !formato.test(id)) throw new Error(`${nombre} no tiene el formato esperado: "${id}"`);
+  return BORRADOR ? '' : id;
+};
+export const META_PIXEL_ID = idMedicion('PUBLIC_META_PIXEL_ID', import.meta.env.PUBLIC_META_PIXEL_ID, /^\d{6,20}$/);
+export const GA4_ID = idMedicion('PUBLIC_GA4_ID', import.meta.env.PUBLIC_GA4_ID, /^G-[A-Z0-9]{4,20}$/);
+export const MIDE = META_PIXEL_ID !== '' || GA4_ID !== '';
+
+/**
  * Lo que falta confirmar antes de publicar, en un solo sitio.
  *
  * El modo borrador los muestra donde corresponde; el día que el dueño cierre

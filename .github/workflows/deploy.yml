@@ -38,6 +38,10 @@ jobs:
         env:
           PUBLIC_BORRADOR: ${{ vars.PUBLIC_BORRADOR || '0' }}
           PUBLIC_WHATSAPP: ${{ vars.PUBLIC_WHATSAPP }}
+          # Medición de anuncios (src/config/site.ts). Sin estas variables no
+          # hay aviso de cookies ni se carga nada de Meta o Google.
+          PUBLIC_META_PIXEL_ID: ${{ vars.PUBLIC_META_PIXEL_ID }}
+          PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
         run: npm run build
 
       - name: Deploy to Cloudflare Pages

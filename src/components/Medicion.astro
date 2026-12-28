@@ -1,0 +1,45 @@
+---
+/**
+ * Aviso de cookies y medición de anuncios (píxel de Meta y Google Analytics 4).
+ *
+ * En Colombia los datos que recogen estas cookies son datos personales y piden
+ * autorización previa, expresa e informada (Ley 1581 de 2012; SIC, concepto
+ * 16-172268). Por eso nada de terceros carga antes del "Aceptar", y las dos
+ * respuestas pesan lo mismo.
+ */
+import { GA4_ID, META_PIXEL_ID } from '../config/site';
+const quienes = [GA4_ID && 'Google', META_PIXEL_ID && 'Meta'].filter(Boolean).join(' y ');
+---
+
+<section id="aviso-cookies" class="aviso-cookies" aria-label="Aviso de cookies" data-meta={META_PIXEL_ID} data-ga4={GA4_ID} hidden>
+  <p>¿Nos dejas usar cookies de {quienes} para saber qué anuncios funcionan? Si dices que no, todo sigue igual. <a href="/cookies/">Qué medimos</a></p>
+  <div class="respuestas">
+    <button type="button" class="boton claro" data-respuesta="no">No, gracias</button>
+    <button type="button" class="boton claro" data-respuesta="si">Aceptar</button>
+  </div>
+</section>
+
+<script>
+  import { guardar, leer, type Respuesta } from '../scripts/consentimiento';
+  import { contacto, iniciar } from '../scripts/medicion';
+
+  const aviso = document.getElementById('aviso-cookies')!;
+  const ids = { meta: aviso.dataset.meta ?? '', ga4: aviso.dataset.ga4 ?? '' };
+
+  const respuesta = leer();
+  if (respuesta === 'si') iniciar(ids);
+  aviso.hidden = respuesta !== null;
+
+  aviso.addEventListener('click', (e) => {
+    const boton = (e.target as Element).closest<HTMLButtonElement>('[data-respuesta]');
+    if (!boton) return;
+    guardar(boton.dataset.respuesta as Respuesta);
+    aviso.hidden = true;
+    if (boton.dataset.respuesta === 'si') iniciar(ids);
+  });
+
+  document.addEventListener('click', (e) => {
+    const enlace = (e.target as Element).closest<HTMLAnchorElement>('a[href^="https://wa.me/"], a[href^="mailto:"]');
+    if (enlace) contacto(enlace.protocol === 'mailto:' ? 'correo' : 'whatsapp');
+  });
+</script>

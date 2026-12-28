@@ -1,0 +1,79 @@
+---
+import '../styles/global.css';
+import { BORRADOR, GA4_ID, META_PIXEL_ID, MIDE } from '../config/site';
+const privacidad = 'https://app.contapp.com.co/legal/privacidad';
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cookies de Contapp</title>
+    <meta name="description" content="Qué cookies usa contapp.com.co, para qué y cómo cambiar tu respuesta." />
+    {(BORRADOR || !MIDE) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href="https://contapp.com.co/cookies/" />
+    <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32" />
+    <meta name="theme-color" content="#0b4f5c" />
+    <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|figtree:400,500,600,700&display=swap" />
+  </head>
+  <body>
+    <header class="barra">
+      <a class="marca" href="/"><img src="https://static.contapp.com.co/contapp-web/logo.webp" alt="Contapp, ir al inicio" width="136" height="50" /></a>
+    </header>
+    <main>
+      <section class="legal">
+        <h1>Cookies</h1>
+        {MIDE ? (
+          <>
+            <p>Usamos cookies para saber qué anuncio trajo a cada persona y si después creó su cuenta. Así sabemos en qué publicidad vale la pena gastar. Solo se activan si aceptas.</p>
+
+            <h2>Tu respuesta</h2>
+            <p id="estado-cookies" role="status">Todavía no has respondido.</p>
+            <div class="respuestas" id="cambiar-cookies">
+              <button type="button" class="boton" data-respuesta="no">No, gracias</button>
+              <button type="button" class="boton" data-respuesta="si">Aceptar</button>
+            </div>
+
+            <h2>Qué cookies son</h2>
+            <dl>
+              {GA4_ID && (
+                <div><dt>Google Analytics (<code>_ga</code>, <code>_ga_…</code>)</dt><dd>Cuenta las visitas, de dónde llegan y si terminan en un registro. Duran hasta dos años.</dd></div>
+              )}
+              {META_PIXEL_ID && (
+                <div><dt>Píxel de Meta (<code>_fbp</code>, <code>_fbc</code>)</dt><dd>Le dice a Facebook e Instagram que alguien vio un anuncio y llegó aquí, creó su cuenta o nos escribió. Meta puede usarlo para mostrarte más anuncios de Contapp. Duran 90 días.</dd></div>
+              )}
+              <div><dt>Contapp (<code>contapp_medicion</code>)</dt><dd>Recuerda tu respuesta a este aviso durante seis meses.</dd></div>
+            </dl>
+
+            <h2>Qué reciben {[GA4_ID && 'Google', META_PIXEL_ID && 'Meta'].filter(Boolean).join(' y ')}</h2>
+            <p>La página que visitas, tu dirección IP, tu navegador y un identificador de la cookie. También un aviso cuando creas tu cuenta o tu tienda. Estas empresas pueden guardar esos datos fuera de Colombia.</p>
+            <p>No les enviamos tu nombre, tu correo, tus ventas, tus clientes ni nada de lo que registras en Contapp.</p>
+          </>
+        ) : (
+          <p>Hoy contapp.com.co no usa cookies de medición ni de publicidad.</p>
+        )}
+
+        <h2>Tus datos</h2>
+        <p>Puedes conocer, corregir o pedir que borremos tus datos, y retirar tu permiso cuando quieras. Escríbenos a <a href="mailto:ventas@contapp.com.co">ventas@contapp.com.co</a>. Los detalles están en la <a href={privacidad}>política de tratamiento de datos personales</a>.</p>
+      </section>
+    </main>
+
+    <script>
+      import { guardar, leer, type Respuesta } from '../scripts/consentimiento';
+      const estado = document.getElementById('estado-cookies');
+      const pintar = () => {
+        const r = leer();
+        if (estado && r) estado.textContent = r === 'si' ? 'Aceptaste las cookies de medición.' : 'No usamos cookies de medición contigo.';
+      };
+      pintar();
+      document.getElementById('cambiar-cookies')?.addEventListener('click', (e) => {
+        const boton = (e.target as Element).closest<HTMLButtonElement>('[data-respuesta]');
+        if (!boton) return;
+        guardar(boton.dataset.respuesta as Respuesta);
+        pintar();
+      });
+    </script>
+  </body>
+</html>
