@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { BORRADOR, GA4_ID, META_PIXEL_ID, MIDE } from '../config/site';
+const quienes = [GA4_ID && 'Google', META_PIXEL_ID && 'Meta'].filter(Boolean);
 const privacidad = 'https://app.contapp.com.co/legal/privacidad';
 ---
 
@@ -47,8 +48,8 @@ const privacidad = 'https://app.contapp.com.co/legal/privacidad';
               <div><dt>Contapp (<code>contapp_medicion</code>)</dt><dd>Recuerda tu respuesta a este aviso durante seis meses.</dd></div>
             </dl>
 
-            <h2>Qué reciben {[GA4_ID && 'Google', META_PIXEL_ID && 'Meta'].filter(Boolean).join(' y ')}</h2>
-            <p>La página que visitas, tu dirección IP, tu navegador y un identificador de la cookie. También un aviso cuando creas tu cuenta o tu tienda. Estas empresas pueden guardar esos datos fuera de Colombia.</p>
+            <h2>{quienes.length > 1 ? 'Qué reciben' : 'Qué recibe'} {quienes.join(' y ')}</h2>
+            <p>La página que visitas, tu dirección IP, tu navegador y un identificador de la cookie. También un aviso cuando creas tu cuenta o tu tienda. Esos datos pueden quedar guardados fuera de Colombia.</p>
             <p>No les enviamos tu nombre, tu correo, tus ventas, tus clientes ni nada de lo que registras en Contapp.</p>
           </>
         ) : (
