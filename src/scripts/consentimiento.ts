@@ -5,6 +5,10 @@
  * (app.contapp.com.co) respete la misma respuesta sin volver a preguntar.
  * El nombre y los valores son un contrato con la aplicación:
  * `resources/views/layouts/medicion.blade.php`.
+ *
+ * Un "si" cubre solo a quienes nombraba el aviso. Desde el 2026-12-29 nombra
+ * solo a Google: antes de poner el píxel de Meta hay que cambiar NOMBRE aquí y
+ * en la aplicación, para volver a preguntar.
  */
 export type Respuesta = 'si' | 'no';
 
