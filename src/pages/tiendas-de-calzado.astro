@@ -10,6 +10,10 @@ const inicial = [
 const blancoCentro = inicial[0][0];
 const totalBlanco = blancoCentro.reduce((a, b) => a + b, 0);
 
+// Ejemplo de pago partido: la misma venta que muestra /capturas/venta.jpg.
+const pesos = (n: number) => '$' + n.toLocaleString('es-CO');
+const venta = { total: 284_800, efectivo: 150_000 };
+
 const matriz = {
   producto: 'Tenis urbano',
   precio: '$159.900',
@@ -61,6 +65,31 @@ const pasos = [
   cierre={{ titulo: 'Pruébalo con una sola marca', texto: 'Carga los números de una marca, etiqueta sus cajas y vende un día con ella. Así sabes si te sirve antes de pasar toda la zapatería. Si prefieres, te ayudamos a montar el inventario completo.' }}
   otra={{ href: '/tiendas-de-ropa/', pregunta: '¿También vendes ropa?', enlace: 'Mira el software para tiendas de ropa' }}
 >
+  <section class="vender con-venta" id="vender">
+    <div>
+      <h2>Punto de venta para calzado: del código de la caja al pago</h2>
+      <p>Es un sistema POS que distingue el 40 del 41. Lo que escaneas es lo que se cobra y lo que sale del inventario.</p>
+      <dl>
+        <div><dt>El par correcto, a la primera</dt><dd>Lees el código de la caja y aparece ese número con su precio. Ahí mismo sumas la gorra o la camisa que también lleva.</dd></div>
+        <div><dt>Dos medios de pago, una venta</dt><dd>Te pagan una parte en billetes y otra con tarjeta. Registras las dos y ves cuánto falta o cuánto cambio devolver.</dd></div>
+        <div><dt>Cada tienda con su caja</dt><dd>Abres con una base y al final del turno anotas lo que hay. Si no coincide, Contapp te muestra la diferencia.</dd></div>
+      </dl>
+      <p class="aclara">Contapp no se conecta al datáfono: cobras ahí y registras el pago en la venta.</p>
+    </div>
+    <div class="muestras">
+      <img src="/capturas/venta.jpg" alt="Venta en Contapp con un zapato urbano en talla 40, una gorra y una camisa, los impuestos, el total de $284,800 y el botón Pagar" width="332" height="526" loading="lazy" decoding="async" />
+      <table class="planilla">
+        <caption>Cómo queda pagada esa venta, en un ejemplo</caption>
+        <tbody>
+          <tr><th scope="row">Total</th><td>{pesos(venta.total)}</td></tr>
+          <tr><th scope="row">Efectivo</th><td>{pesos(venta.efectivo)}</td></tr>
+          <tr><th scope="row">Visa</th><td>{pesos(venta.total - venta.efectivo)}</td></tr>
+          <tr class="listo"><th scope="row">Falta</th><td>{pesos(0)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="contraste">
     <div>
       <h2>Hay {totalBlanco} pares, pero ninguno en 38</h2>

@@ -379,6 +379,24 @@ button.boton:disabled { opacity: 0.6; cursor: default; }
 .mostrador dt { font-family: var(--titulos); font-weight: 700; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.15; color: var(--petroleo); }
 .mostrador dd { font-size: 1.1rem; max-width: 36rem; }
 
+.vender { background: var(--petroleo); color: #fff; padding-block: 4.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; }
+.vender p { margin-top: 1rem; font-size: 1.1rem; max-width: 34rem; color: #d9ecea; }
+.vender dl { margin-top: 1.75rem; max-width: 34rem; }
+.vender dl > div { border-top: 1px solid rgb(255 255 255 / 0.22); padding-block: 1rem; }
+.vender dt { font-family: var(--titulos); font-weight: 700; font-size: 1.3rem; line-height: 1.2; }
+.vender dd { margin-top: 0.25rem; color: #d9ecea; }
+.vender .aclara { margin-top: 0; border-top: 1px solid rgb(255 255 255 / 0.22); padding-top: 1rem; font-size: 1rem; }
+.muestras { display: grid; gap: 1.75rem; }
+.muestras img { border-radius: 0.6rem; }
+.muestras .planilla { color: var(--tinta); }
+.muestras .planilla caption { color: #d9ecea; }
+.muestras .planilla th { font-weight: 500; }
+.muestras .planilla td:last-child { width: 8rem; }
+.muestras .planilla .suma :is(th, td) { font-weight: 700; }
+.muestras .planilla .agotado :is(th, td) { background: #fdecea; color: var(--rojo); font-weight: 700; }
+.muestras .planilla .listo :is(th, td) { background: #e1f3ec; color: #075c48; font-weight: 700; }
+.con-venta .muestras { grid-template-columns: minmax(0, 20.75rem) minmax(0, 1fr); align-items: center; }
+
 .contraste { background: var(--niebla); padding-block: 4.5rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; }
 .contraste p { margin-top: 1rem; font-size: 1.1rem; max-width: 34rem; }
 .planilla { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.95rem; }
@@ -407,14 +425,18 @@ button.boton:disabled { opacity: 0.6; cursor: default; }
 .no-encontrada ul { margin: 1.25rem 0 0 1.2rem; display: grid; gap: 0.5rem; }
 
 @media (max-width: 62rem) {
-  .contraste, .pantalla { grid-template-columns: minmax(0, 1fr); }
+  .contraste, .pantalla, .vender { grid-template-columns: minmax(0, 1fr); }
   .curva { justify-self: start; }
   .pantalla img { justify-self: start; }
 }
 @media (max-width: 40rem) {
   .rubros ul, .mostrador dl > div { grid-template-columns: minmax(0, 1fr); }
   .mostrador { padding-block: 3.5rem 3rem; }
-  .contraste { padding-block: 3.5rem; }
+  .contraste, .vender { padding-block: 3.5rem; }
+  .con-venta .muestras { grid-template-columns: minmax(0, 1fr); }
+  .muestras img { width: 100%; }
+  /* Igual que arriba: en el celular, solo los medios de pago. */
+  .muestras .cobro { aspect-ratio: 9 / 10; object-fit: cover; object-position: 0 0; }
   /* Completa no se lee en un celular: se muestra la parte del producto y su cantidad. */
   .pantalla.ancha img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 40% 0; }
   .pantalla { padding-bottom: 3.5rem; }
