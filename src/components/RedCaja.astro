@@ -1,0 +1,30 @@
+---
+// La misma caja con internet, sin él y cuando vuelve. Son pantallazos de la caja instalada, con una tienda de ejemplo.
+const momentos = [
+  { id: 'con', boton: 'Con internet', img: 'en-linea', alt: 'Contapp Caja en línea, con productos de ropa y sin ventas pendientes', texto: 'Cada venta llega a Contapp apenas la guardas.' },
+  { id: 'sin', boton: 'Se va', img: 'sin-internet', alt: 'Contapp Caja sin conexión, con una venta de $194.900 lista para pagar', texto: 'El aviso cambia a «Sin conexión» y sigues cobrando.' },
+  { id: 'vuelve', boton: 'Vuelve', img: 'enviadas', alt: 'Ventas de hoy: todas registradas y cero por enviar', texto: 'La caja envía sola lo que quedó guardado.' },
+];
+---
+
+<div class="red-caja">
+  <div class="periodo" role="group" aria-label="Estado del internet">
+    {momentos.map((m) => <button type="button" data-red={m.id} aria-pressed={m.id === 'sin' ? 'true' : 'false'}>{m.boton}</button>)}
+  </div>
+  {momentos.map((m) => (
+    <figure data-momento={m.id} hidden={m.id !== 'sin'}>
+      <img src={`/caja/${m.img}.jpg`} width="1280" height="800" alt={m.alt} />
+      <figcaption>{m.texto}</figcaption>
+    </figure>
+  ))}
+</div>
+
+<script>
+  const botones = document.querySelectorAll<HTMLButtonElement>('[data-red]');
+  for (const b of botones) {
+    b.addEventListener('click', () => {
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.querySelectorAll<HTMLElement>('[data-momento]').forEach((f) => { f.hidden = f.dataset.momento !== b.dataset.red; });
+    });
+  }
+</script>

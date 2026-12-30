@@ -1,0 +1,115 @@
+---
+import Base from '../../layouts/Base.astro';
+import RedCaja from '../../components/RedCaja.astro';
+import { BORRADOR, REGISTRO, WHATSAPP_LINK } from '../../config/site';
+import { esquemaPagina } from '../../config/esquema';
+
+const ruta = '/caja/';
+const nombre = 'Contapp Caja';
+const titulo = 'POS sin internet para Windows y Mac | Contapp Caja';
+const descripcion = 'Instala la caja de Contapp en el computador de tu tienda. Si se va el internet sigues vendiendo hasta 24 horas, y al volver las ventas se envían solas.';
+const pedir = `${WHATSAPP_LINK}?text=${encodeURIComponent('Hola, quiero instalar Contapp Caja en mi tienda.')}`;
+
+const video = { nombre: 'Un turno completo con Contapp Caja', archivo: '/caja/contapp-caja.mp4', miniatura: '/caja/video.jpg', fecha: '2026-12-31T12:00:00-05:00', dura: 60 };
+
+const faq = [
+  ['¿Cuánto tiempo puedo vender sin internet?', 'Hasta 24 horas seguidas. Después la caja te pide conectarte un momento para actualizar productos y precios. Lo que ya vendiste sigue guardado en el computador.'],
+  ['¿Pierdo las ventas si se apaga el computador?', 'No. Cada venta queda guardada en el computador apenas la confirmas, y se envía a Contapp cuando la caja vuelve a abrir con internet.'],
+  ['¿Qué pasa con la factura electrónica si no hay internet?', 'La venta se guarda de una vez y Contapp emite la factura electrónica cuando la recibe, al volver la conexión.'],
+  ['¿Los pagos con tarjeta funcionan sin internet?', 'El datáfono usa su propia conexión, aparte de la caja. Confirma que aprobó el pago antes de guardar la venta.'],
+  ['¿Qué computador necesito?', 'Uno con Windows 10 u 11 de 64 bits, o un Mac con chip Apple y macOS 15 o más nuevo.'],
+  ['¿Sirve con mi impresora y mi cajón?', 'Escríbenos la marca y el modelo antes de instalar y lo revisamos contigo.'],
+  ['¿Puedo tener varias cajas en la misma tienda?', 'Sí. Cada computador es una caja con su propia apertura, sus ventas y su cierre, y todas pueden trabajar a la vez.'],
+  ['¿Tengo que instalarla para usar Contapp?', 'No. Contapp sigue funcionando desde el navegador, con internet. La caja instalada es para el computador donde cobras.'],
+] as const;
+---
+
+<Base ruta={ruta} titulo={titulo} descripcion={descripcion} imagen="/caja/og.jpg" esquema={esquemaPagina({ ruta, nombre, titulo, descripcion, faq, video })}>
+  <section class="portada portada-caja">
+    <div class="portada-texto">
+      <p class="para-quien">Contapp Caja, para Windows y Mac</p>
+      <h1>Se va el internet y tu caja sigue vendiendo</h1>
+      <p class="entrada">Se instala en el computador de la tienda y usa los mismos productos, precios y clientes de tu Contapp. Cuando vuelve la conexión, envía las ventas sola.</p>
+      <div class="acciones">
+        <a class="boton" href={pedir} target="_blank" rel="noopener">Pedirla por WhatsApp</a>
+        <a class="enlace" href="#video">Ver un turno completo</a>
+      </div>
+    </div>
+    <RedCaja />
+  </section>
+
+  <section class="video-caja" id="video">
+    <h2>Un turno completo, en un minuto</h2>
+    <p>Abrir, vender, quedarse sin internet, seguir vendiendo y cerrar.</p>
+    <video controls preload="none" playsinline width="1920" height="1080" poster={video.miniatura}>
+      <source src={video.archivo} type="video/mp4" />
+      <a href={video.archivo}>Descargar el video</a>
+    </video>
+    <p class="aclara">No tiene sonido. La tienda, los productos y los precios son de ejemplo.</p>
+  </section>
+
+  <section class="contraste sin-internet">
+    <div>
+      <h2>Qué haces sin internet, y qué no</h2>
+      <p>La caja trabaja con lo último que descargó de Contapp: productos con existencias, precios, impuestos y clientes.</p>
+      <p>Lo que registras queda en el computador hasta que vuelve la conexión. Arriba siempre ves cuánto falta por enviar.</p>
+    </div>
+    <table class="planilla">
+      <thead><tr><th scope="col">En la caja</th><th scope="col">Sin internet</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Vender y dar el cambio</th><td>Sí</td></tr>
+        <tr><th scope="row">Cobrar con varios medios de pago</th><td>Sí</td></tr>
+        <tr><th scope="row">Descuentos y ventas en espera</th><td>Sí</td></tr>
+        <tr><th scope="row">Registrar gastos</th><td>Sí</td></tr>
+        <tr><th scope="row">Abrir y cerrar el turno</th><td>Sí</td></tr>
+        <tr class="agotado"><th scope="row">Vender a crédito o con nota crédito</th><td>No</td></tr>
+        <tr class="agotado"><th scope="row">Entrar por primera vez en un computador</th><td>No</td></tr>
+        <tr class="agotado"><th scope="row">Pasar de 24 horas sin conectarse</th><td>No</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="pantalla cajas">
+    <div>
+      <h2>Cada computador, con su propia caja</h2>
+      <p>Si tienes dos puntos de cobro en la misma tienda, cada uno abre con su efectivo, lleva sus ventas y cierra por su cuenta.</p>
+      <p>Desde Contapp ves qué cajas están instaladas y cuáles tienen el turno abierto. Al cerrar, el cuadre queda ahí.</p>
+    </div>
+    <img src="/caja/cajas-instaladas.jpg" width="1400" height="441" loading="lazy" alt="Cajas instaladas en Contapp: una tienda con dos cajas, cada una en un computador y con el turno abierto" />
+  </section>
+
+  <section class="dian instalar">
+    <div class="dian-texto">
+      <h2>La instalas una vez</h2>
+      <p>No hay que montar un servidor en la tienda: cada computador se conecta directo con tu Contapp.</p>
+      <p><a href="/caja/guia/">Ver la guía paso a paso, con pantallazos</a></p>
+    </div>
+    <ol class="dian-flujo">
+      <li><h3>Creas la caja en Contapp</h3><p>Le pones un nombre y enciendes «Vender sin conexión» en la tienda.</p></li>
+      <li><h3>La instalas en el computador</h3><p>Un archivo para Windows y otro para Mac.</p></li>
+      <li><h3>Dices qué caja es</h3><p>Un administrador entra una vez y la escoge. Desde ahí, cada cajero entra con su usuario.</p></li>
+    </ol>
+  </section>
+
+  <section class="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    {faq.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}
+  </section>
+
+  <section class="montaje">
+    <div>
+      <h2>La instalamos contigo</h2>
+      <p>Cuéntanos qué computador, impresora y cajón tienes. Te acompañamos a dejarla vendiendo.</p>
+      <p class="otra">¿Todavía no usas Contapp? <a href={REGISTRO}>Pruébalo 15 días gratis</a></p>
+      {BORRADOR && (
+        <ul class="pendientes" aria-label="Pendiente por confirmar">
+          <li>Si la caja viene incluida en todos los planes o tiene costo aparte</li>
+          <li>Prueba en un computador con Windows real, con impresora y cajón</li>
+        </ul>
+      )}
+    </div>
+    <div class="montaje-accion">
+      <a class="boton claro" href={pedir} target="_blank" rel="noopener">Pedirla por WhatsApp</a>
+    </div>
+  </section>
+</Base>

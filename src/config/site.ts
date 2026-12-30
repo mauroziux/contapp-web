@@ -125,5 +125,5 @@ export const FAQ: ReadonlyArray<readonly [string, string]> = [
   ['¿Y si un cliente cambia una prenda?', 'Haces una nota crédito. Puedes dejarla como saldo a favor del cliente para su próxima compra.'],
   ['¿Estoy obligado a facturar electrónicamente?', 'Depende de tu negocio. En general lo están los responsables de IVA o de impuesto al consumo y quienes están en el Régimen Simple. Una persona natural no responsable de IVA suele quedar por fuera si cumple todos los requisitos, entre ellos no superar 3.500 UVT de ingresos al año. Confírmalo con tu contador.'],
   ['¿Puedo probarlo antes de pagar?', 'Sí. Al registrarte tienes 15 días de prueba gratis.'],
-  ['¿Funciona sin internet?', 'No. Contapp funciona en la nube y necesita conexión.'],
+  ['¿Funciona sin internet?', 'La caja instalada, sí: vendes hasta 24 horas seguidas y las ventas se envían cuando vuelve la conexión. El resto de Contapp (inventario, compras, reportes) se usa desde el navegador y necesita internet.'],
 ];

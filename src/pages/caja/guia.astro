@@ -1,0 +1,118 @@
+---
+import Base from '../../layouts/Base.astro';
+import { WHATSAPP_LINK } from '../../config/site';
+import { esquemaPagina } from '../../config/esquema';
+
+const ruta = '/caja/guia/';
+const nombre = 'Guía de Contapp Caja';
+const titulo = 'Cómo usar Contapp Caja: guía con pantallazos';
+const descripcion = 'Instalar la caja, abrir el turno, vender con y sin internet, registrar gastos, anular una venta y cerrar. Cada paso con su pantallazo.';
+const indice = [['instalar', 'Instalar'], ['abrir', 'Abrir'], ['vender', 'Vender'], ['sin-internet', 'Sin internet'], ['gastos', 'Gastos'], ['anular', 'Anular'], ['cerrar', 'Cerrar'], ['en-contapp', 'En Contapp'], ['ayuda', 'Si algo pasa']] as const;
+const ayuda = [
+  ['Dice «Sin conexión» y sí hay internet', 'Sigue vendiendo. La caja vuelve a intentarlo sola y el aviso cambia a «En línea».'],
+  ['Un producto no aparece en la caja', 'Revisa que tenga existencias en esa tienda. Si la caja avisó que hay productos con datos que no entiende, escríbele a soporte: los demás se siguen vendiendo.'],
+  ['Se dañó el computador', 'Instala la caja en otro, entra como administrador, escoge la misma caja y toca «Usarla en este computador». El turno abierto continúa ahí. Lo que el computador dañado no alcanzó a enviar sigue guardado en él.'],
+  ['Un usuario no puede vender', 'Revisa en Contapp que tenga permiso para crear ventas.'],
+  ['Hay una versión nueva', 'La caja te avisa. Instálala encima de la anterior: tus ventas y tu configuración se conservan.'],
+] as const;
+---
+
+<Base ruta={ruta} titulo={titulo} descripcion={descripcion} imagen="/caja/og.jpg" esquema={esquemaPagina({ ruta, nombre, titulo, descripcion, faq: ayuda })}>
+  <section class="guia-portada">
+    <p class="para-quien"><a href="/caja/">Contapp Caja</a></p>
+    <h1>Cómo usar la caja</h1>
+    <p class="entrada">De la instalación al cierre, en el orden de un día normal. La tienda, los productos y los precios de las fotos son de ejemplo.</p>
+    <nav aria-label="Partes de la guía">{indice.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
+  </section>
+
+  <section class="paso-guia" id="instalar">
+    <h2>Prepara la caja una sola vez</h2>
+    <p>Lo hace un administrador, con internet.</p>
+    <ol class="dian-flujo">
+      <li><h3>Crea la caja en Contapp</h3><p>Entra a Caja › Cajas instaladas. Enciende «Vender sin conexión» en tu tienda y toca «Agregar caja». Crea una por cada computador que vaya a vender.</p></li>
+      <li><h3>Instala Contapp Caja</h3><p>Abre el instalador que te dio Contapp. Necesitas Windows 10 u 11 de 64 bits, o un Mac con chip Apple y macOS 15 o más nuevo. Si Windows muestra «Windows protegió su PC», toca «Más información» y luego «Ejecutar de todas formas».</p></li>
+      <li><h3>Entra como administrador</h3><p>Con el mismo correo y la misma contraseña de Contapp.</p></li>
+      <li><h3>Escoge qué caja es</h3><p>Toca «Caja 1», «Caja 2» o la que corresponda. Desde ahí, ese computador vende siempre en esa tienda.</p></li>
+      <li><h3>Sal y deja entrar al cajero</h3><p>Cada cajero entra con su propio usuario de Contapp, que debe tener permiso para crear ventas.</p></li>
+    </ol>
+    <div class="fotos">
+      <figure class="ancha"><img src="/caja/cajas-instaladas.jpg" width="1400" height="441" loading="lazy" alt="Cajas instaladas en Contapp, con «Vender sin conexión» encendido y dos cajas" /><figcaption>En Contapp se ve qué cajas ya están en un computador y cuáles tienen el turno abierto.</figcaption></figure>
+      <figure><img src="/caja/entrar.jpg" width="1280" height="800" loading="lazy" alt="Entrar a la caja con correo y contraseña" /><figcaption>La primera entrada, con el usuario administrador.</figcaption></figure>
+      <figure><img src="/caja/escoger.jpg" width="1280" height="800" loading="lazy" alt="Pregunta «¿Qué caja es este computador?» con Caja 1 y Caja 2 libres" /><figcaption>«Libre» quiere decir que ningún computador la está usando.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="paso-guia" id="abrir">
+    <h2>Abre el turno contando el efectivo</h2>
+    <p>Toca «Abrir caja», escribe cuánto efectivo hay en el cajón y confirma. Arriba queda el nombre de la caja y la hora en que abrió.</p>
+    <div class="fotos"><figure class="ancha"><img src="/caja/abrir.jpg" width="1280" height="800" loading="lazy" alt="Abrir Caja 1 con $100.000 de efectivo" /></figure></div>
+  </section>
+
+  <section class="paso-guia" id="vender">
+    <h2>Vende en tres pasos</h2>
+    <ol class="dian-flujo">
+      <li><h3>Agrega los productos</h3><p>Toca la foto, busca por nombre o usa el lector de códigos. La cantidad se cambia con los botones + y −.</p></li>
+      <li><h3>Toca PAGAR</h3><p>Escoge el medio de pago y escribe cuánto recibes, o toca el billete. La caja calcula el cambio.</p></li>
+      <li><h3>Confirma en el mismo botón</h3><p>La venta queda guardada. Toca «Nueva venta» para seguir.</p></li>
+    </ol>
+    <div class="fotos">
+      <figure><img src="/caja/pagar.jpg" width="1280" height="800" loading="lazy" alt="Pago en efectivo de $200.000 por una venta de $179.800, con cambio de $20.200" /><figcaption>El cliente entrega $200.000 y el cambio es $20.200.</figcaption></figure>
+      <figure><img src="/caja/guardada.jpg" width="1280" height="800" loading="lazy" alt="Venta guardada con su número y el cambio de $20.200" /><figcaption>Venta guardada, con su número y el cambio a la vista.</figcaption></figure>
+      <figure><img src="/caja/buscar.jpg" width="1280" height="800" loading="lazy" alt="Búsqueda de «vestido» que encuentra el Vestido Midi" /><figcaption>Basta una parte del nombre, con o sin tildes.</figcaption></figure>
+      <figure><img src="/caja/descuento.jpg" width="1280" height="800" loading="lazy" alt="Descuento de $10.000 sobre $125.000" /><figcaption>El descuento se escribe en pesos y se reparte entre los productos. Se guarda como porcentaje, así que puede variar un poco.</figcaption></figure>
+    </div>
+    <dl>
+      <div><dt>Cambiar cliente</dt><dd>Toca «Consumidor Final» para buscar un cliente o crear uno nuevo.</dd></div>
+      <div><dt>Aparcar</dt><dd>Deja una venta a medias para atender a otra persona y la retomas después.</dd></div>
+      <div><dt>Otro producto</dt><dd>Cobra algo que no está en tu lista, con su nombre y su precio.</dd></div>
+    </dl>
+  </section>
+
+  <section class="paso-guia" id="sin-internet">
+    <h2>Si se va el internet, sigue vendiendo</h2>
+    <p>El aviso de arriba cambia a «Sin conexión» y cuenta lo que falta por enviar. No tienes que hacer nada distinto: ventas, gastos y cierre quedan guardados en el computador, aunque lo apagues. Puedes vender así hasta 24 horas seguidas.</p>
+    <div class="fotos">
+      <figure><img src="/caja/sin-internet.jpg" width="1280" height="800" loading="lazy" alt="Venta de $194.900 con el aviso amarillo «Sin conexión»" /><figcaption>La venta se arma igual, con las fotos y los precios de siempre.</figcaption></figure>
+      <figure><img src="/caja/dos-pagos.jpg" width="1280" height="800" loading="lazy" alt="Pago de $269.800 con $169.000 en Visa y $100.800 en efectivo" /><figcaption>También puedes recibir dos medios de pago: aquí, Visa y efectivo.</figcaption></figure>
+      <figure><img src="/caja/por-enviar.jpg" width="1280" height="800" loading="lazy" alt="Ventas de hoy con tres operaciones por enviar" /><figcaption>El reloj marca lo que está pendiente.</figcaption></figure>
+      <figure><img src="/caja/enviadas.jpg" width="1280" height="800" loading="lazy" alt="Las mismas ventas ya registradas y cero por enviar" /><figcaption>Vuelve el internet, la caja las envía sola y quedan «Registradas».</figcaption></figure>
+    </div>
+    <p class="nota-guia"><strong>Para esto sí necesitas internet:</strong> vender a crédito o con notas crédito, y entrar por primera vez en un computador. El datáfono usa su propia conexión: confirma que aprobó el pago antes de guardar la venta.</p>
+  </section>
+
+  <section class="paso-guia" id="gastos">
+    <h2>Registra lo que sale del cajón</h2>
+    <p>Toca «Gasto», escoge la categoría y cómo se pagó, y escribe el concepto y el valor. Si lo pagaste en efectivo, se resta de lo que debe haber al cerrar.</p>
+    <div class="fotos"><figure class="ancha"><img src="/caja/gasto.jpg" width="1280" height="800" loading="lazy" alt="Gasto de domicilios por $12.000 pagado en efectivo" /></figure></div>
+  </section>
+
+  <section class="paso-guia" id="anular">
+    <h2>Anula una venta según dónde esté</h2>
+    <dl>
+      <div><dt>Todavía no se ha enviado</dt><dd>En la caja, toca «Ventas», escoge la venta, toca «Anular venta» y escribe el motivo.</dd></div>
+      <div><dt>Ya está registrada</dt><dd>Se anula en Contapp, desde Ventas. La caja te lo recuerda en la misma venta.</dd></div>
+    </dl>
+    <div class="fotos"><figure class="ancha"><img src="/caja/anular.jpg" width="1280" height="800" loading="lazy" alt="Anular una venta pendiente con el motivo «El cliente se arrepintió»" /></figure></div>
+  </section>
+
+  <section class="paso-guia" id="cerrar">
+    <h2>Cierra el turno contando de nuevo</h2>
+    <p>Toca «Cerrar caja», cuenta el efectivo del cajón y escribe el total. La caja no te dice cuánto debería haber, para que el conteo sea real. Si cierras con $0, te pide confirmar.</p>
+    <div class="fotos">
+      <figure><img src="/caja/cerrar.jpg" width="1280" height="800" loading="lazy" alt="Cerrar Caja 1 con $563.500 contados" /><figcaption>El botón repite el total que escribiste.</figcaption></figure>
+      <figure><img src="/caja/cerrada.jpg" width="1280" height="800" loading="lazy" alt="Aviso de caja cerrada con $563.500 contados" /><figcaption>El aviso amarillo confirma el cierre.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="paso-guia" id="en-contapp">
+    <h2>Todo aparece en Contapp</h2>
+    <p>Las ventas quedan en Ventas, los gastos en Gastos y el cuadre en Caja › Cajas. Este es el cuadre de otro turno de prueba: abrió con $100.000 y el descuadre fue $0.</p>
+    <div class="fotos"><figure class="ancha"><img src="/caja/web-cuadre.jpg" width="1400" height="739" loading="lazy" alt="Cuadre de Caja 1 en Contapp: apertura, cierre y descuadre en $0" /></figure></div>
+  </section>
+
+  <section class="preguntas" id="ayuda">
+    <h2>Si algo pasa</h2>
+    {ayuda.map(([q, a]) => (<details open><summary>{q}</summary><p>{a}</p></details>))}
+    <p class="nota-guia">¿No está aquí? <a href={WHATSAPP_LINK} target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </section>
+</Base>
