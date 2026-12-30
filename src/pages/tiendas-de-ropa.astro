@@ -26,6 +26,11 @@ const planilla = [
   ['Camisa polo básica, negra, S', 8],
 ] as const;
 
+// Ejemplo del cierre: lo que debe haber = base + ventas en efectivo − gastos pagados de la caja.
+const pesos = (n: number) => '$' + n.toLocaleString('es-CO');
+const caja = { base: 100_000, ventas: 479_200, domicilio: 12_000, contado: 557_200 };
+const debeHaber = caja.base + caja.ventas - caja.domicilio;
+
 const pasos = [
   { titulo: 'Haz la lista por modelo', texto: 'Anota cada modelo una sola vez: camisa polo básica, jean recto, vestido midi. Las tallas no son productos aparte.' },
   { titulo: 'Escribe tus tallas y colores', texto: 'Usa los que manejas de verdad. Cada combinación queda con su propia cantidad y su propio código.' },
@@ -47,6 +52,33 @@ const pasos = [
   cierre={{ titulo: 'Empieza con diez modelos', texto: 'No tienes que subir toda la tienda para probar. Carga los diez que más vendes, imprime sus etiquetas y haz un día de ventas. Si prefieres, te ayudamos a montar el inventario completo.' }}
   otra={{ href: '/tiendas-de-calzado/', pregunta: '¿También vendes zapatos?', enlace: 'Mira el software para calzado' }}
 >
+  <section class="vender" id="vender">
+    <div>
+      <h2>Punto de venta para ropa: escaneas, cobras y cuadras la caja</h2>
+      <p>Contapp también es el sistema POS de tu tienda. Vendes, facturas y descuentas la talla en el mismo paso.</p>
+      <dl>
+        <div><dt>Escaneas la etiqueta</dt><dd>Entra la prenda exacta, con su talla, su color y su precio. Si se le cayó la etiqueta, la buscas por nombre.</dd></div>
+        <div><dt>Cobras como te paguen</dt><dd>Efectivo, tarjeta, crédito o varios en la misma venta, y Contapp calcula el cambio. Si recibes Nequi, lo agregas en Formas de pago.</dd></div>
+        <div><dt>Cuadras al cerrar</dt><dd>Escribes cuánto efectivo contaste y ves si falta o sobra. Las ventas con tarjeta y a crédito salen aparte.</dd></div>
+      </dl>
+      <p class="aclara">La tarjeta la pasas por tu datáfono, como siempre. En Contapp queda registrado con qué te pagaron.</p>
+    </div>
+    <div class="muestras">
+      <img class="cobro" src="/capturas/cobro.jpg" alt="Ventana de pago de Contapp con efectivo, tarjetas y crédito, el total, lo que falta y el cambio" width="788" height="458" loading="lazy" decoding="async" />
+      <table class="planilla">
+        <caption>Ejemplo de un cierre de caja</caption>
+        <tbody>
+          <tr><th scope="row">Abriste con</th><td>{pesos(caja.base)}</td></tr>
+          <tr><th scope="row">Vendiste en efectivo</th><td>{pesos(caja.ventas)}</td></tr>
+          <tr><th scope="row">Pagaste un domicilio</th><td>−{pesos(caja.domicilio)}</td></tr>
+          <tr class="suma"><th scope="row">Debe haber</th><td>{pesos(debeHaber)}</td></tr>
+          <tr><th scope="row">Contaste</th><td>{pesos(caja.contado)}</td></tr>
+          <tr class="agotado"><th scope="row">Faltan</th><td>{pesos(debeHaber - caja.contado)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="contraste">
     <div>
       <h2>Una camisa no es un producto: son doce</h2>
