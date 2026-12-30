@@ -1,0 +1,9 @@
+# Direcciones que muestran los anuncios de Google y nombres parecidos. Con
+# 404.html, Cloudflare ya no responde el inicio en cualquier dirección.
+/zapaterias /tiendas-de-calzado/ 301
+/zapaterias/* /tiendas-de-calzado/ 301
+/calzado /tiendas-de-calzado/ 301
+/tiendas-de-ropa/inventario /tiendas-de-ropa/ 301
+/tiendas-de-ropa/punto-de-venta /tiendas-de-ropa/ 301
+/ropa /tiendas-de-ropa/ 301
+/inventario/talla-y-color / 301

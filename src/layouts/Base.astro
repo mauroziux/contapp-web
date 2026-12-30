@@ -1,111 +1,34 @@
 ---
 import '../styles/global.css';
 import Medicion from '../components/Medicion.astro';
-import { BORRADOR, MIDE, PENDIENTES } from '../config/site';
-interface Props { version: 'a' | 'b' | 'c' }
-const { version } = Astro.props;
+import { BORRADOR, FAQ, MIDE, PENDIENTES } from '../config/site';
+import { esquemaInicio, SITIO } from '../config/esquema';
+
+interface Props {
+  /** Solo para el selector de versiones del borrador. */
+  version?: 'a' | 'b' | 'c';
+  /** Dirección de la página, con barra al final. */
+  ruta?: string;
+  titulo?: string;
+  descripcion?: string;
+  /** Datos estructurados. `null` en las páginas que no deben salir en buscadores. */
+  esquema?: object | null;
+}
+const {
+  version,
+  ruta = '/',
+  titulo = 'Contapp: sistema POS para tiendas de ropa y calzado',
+  descripcion = 'Sistema POS para tiendas de ropa y calzado en Colombia: inventario por talla y color en cada tienda, etiquetas con código de barras y facturación electrónica.',
+  esquema = esquemaInicio(FAQ),
+} = Astro.props;
+const url = SITIO + ruta;
+// Las secciones del menú están en el inicio; desde otra página hay que volver a él.
+const inicio = ruta === '/' ? '' : '/';
 const versiones = [
   { id: 'a', href: '/', nombre: 'A. Tallas y colores' },
   { id: 'b', href: '/ia/', nombre: 'B. IA primero' },
   { id: 'c', href: '/combinada/', nombre: 'C. Combinada' },
 ];
-import { FAQ, PLANES } from '../config/site';
-
-const titulo = 'Contapp para tiendas de ropa y calzado: inventario por talla y color';
-const descripcion = 'Sistema POS para tiendas de ropa y calzado en Colombia: inventario por talla y color en cada tienda, etiquetas con código de barras y facturación electrónica.';
-
-// Datos estructurados para buscadores (Schema.org). Salen de las mismas cifras
-// que la página: si cambia un plan, cambian aquí. Las respuestas de las preguntas
-// frecuentes se toman de Secciones.astro para no mantener dos versiones.
-// Lo que Google realmente lee (Search Central, "Software app", verificado
-// 2026-12-02): `offers.price` y `offers.priceCurrency` van DIRECTO en el Offer;
-// un PriceSpecification anidado no cuenta. El rich result de "Software app"
-// exige además aggregateRating o review, y Contapp no tiene calificaciones
-// publicadas: inventarlas viola las políticas, así que aquí no se declara y el
-// rich result de app no se persigue. Lo que sí es elegible y honesto:
-// Organization (panel de conocimiento), WebSite y los tres planes como Offers.
-//
-// FAQPage se conserva como semántica para motores con IA (los lectores de la
-// página la usan), pero Google retiró su rich result en mayo de 2026.
-const planesSchema = PLANES.map((p) => ({
-  '@type': 'Offer',
-  name: `Plan ${p.nombre} (mensual)`,
-  description: p.para,
-  price: p.mes,
-  priceCurrency: 'COP',
-  availability: 'https://schema.org/InStock',
-  areaServed: 'CO',
-  url: 'https://contapp.com.co/#planes',
-  priceSpecification: { '@type': 'UnitPriceSpecification', price: p.mes, priceCurrency: 'COP', unitCode: 'MON', valueAddedTaxIncluded: false },
-}));
-const structuredData = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': 'https://contapp.com.co/#organization',
-      name: 'Contapp',
-      url: 'https://contapp.com.co/',
-      logo: 'https://contapp.com.co/favicons/apple-touch-icon.png',
-      description: 'Sistema POS para tiendas de ropa y calzado en Colombia.',
-      email: 'ventas@contapp.com.co',
-      telephone: '+57-314-553-5632',
-      address: { '@type': 'PostalAddress', addressLocality: 'Armenia', addressRegion: 'Quindío', addressCountry: 'CO' },
-      contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'ventas@contapp.com.co', telephone: '+57-314-553-5632', availableLanguage: 'es' },
-      sameAs: ['https://app.contapp.com.co/'],
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://contapp.com.co/#website',
-      url: 'https://contapp.com.co/',
-      name: 'Contapp',
-      inLanguage: 'es-CO',
-      publisher: { '@id': 'https://contapp.com.co/#organization' },
-    },
-    {
-      // SoftwareApplication es el tipo que Google documenta para "Software app";
-      // WebApplication es su subtipo. Se usa el que Google lee.
-      '@type': 'SoftwareApplication',
-      '@id': 'https://contapp.com.co/#app',
-      name: 'Contapp',
-      applicationCategory: 'BusinessApplication',
-      applicationSubCategory: 'Point of sale software',
-      operatingSystem: 'Web',
-      browserRequirements: 'Requires JavaScript',
-      url: 'https://contapp.com.co/',
-      inLanguage: 'es-CO',
-      description: 'Sistema POS para tiendas de ropa y calzado en Colombia: inventario por talla y color en cada tienda, etiquetas con código de barras y facturación electrónica DIAN desde la misma venta.',
-      screenshot: 'https://contapp.com.co/capturas/pos.jpg',
-      publisher: { '@id': 'https://contapp.com.co/#organization' },
-      offers: planesSchema,
-      featureList: [
-        'Inventario por talla y color en cada tienda',
-        'Etiquetas con código de barras por talla y color',
-        'Facturación electrónica DIAN desde la venta',
-        'Traslados de inventario entre tiendas',
-        'Notas crédito electrónicas',
-      ],
-    },
-    {
-      '@type': 'Product',
-      '@id': 'https://contapp.com.co/#planes',
-      name: 'Contapp: planes para tiendas de ropa y calzado',
-      description: 'Sistema POS con inventario por talla y color, etiquetas y factura electrónica DIAN, desde $59.000 al mes.',
-      brand: { '@id': 'https://contapp.com.co/#organization' },
-      offers: planesSchema,
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': 'https://contapp.com.co/#faq',
-      inLanguage: 'es-CO',
-      mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
-    },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Contapp', item: 'https://contapp.com.co/' }],
-    },
-  ],
-});
 ---
 
 <!doctype html>
@@ -115,8 +38,11 @@ const structuredData = JSON.stringify({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
-    {BORRADOR && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href="https://contapp.com.co/" />
+    {(BORRADOR || !esquema) && <meta name="robots" content="noindex, nofollow" />}
+    {esquema && <link rel="canonical" href={url} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Contapp" />
+    <meta property="og:url" content={url} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:image" content="https://contapp.com.co/og-image.png" />
@@ -130,7 +56,7 @@ const structuredData = JSON.stringify({
     <meta name="twitter:title" content={titulo} />
     <meta name="twitter:description" content={descripcion} />
     <meta name="twitter:image" content="https://contapp.com.co/og-image.png" />
-    <script type="application/ld+json" set:html={structuredData} />
+    {esquema && <script type="application/ld+json" set:html={JSON.stringify(esquema)} />}
     <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|figtree:400,500,600,700&display=swap" />
   </head>
   <body>
@@ -147,13 +73,13 @@ const structuredData = JSON.stringify({
     )}
 
     <header class="barra">
-      <a class="marca" href="#inicio"><img src="https://static.contapp.com.co/contapp-web/logo.webp" alt="Contapp" width="136" height="50" /></a>
+      <a class="marca" href={inicio || '#inicio'}><img src="https://static.contapp.com.co/contapp-web/logo.webp" alt="Contapp" width="136" height="50" /></a>
       <nav aria-label="Principal">
-        <a href="#como">Cómo funciona</a>
-        <a href="#factura-electronica">Factura electrónica</a>
-        <a href="#planes">Planes</a>
+        <a href={`${inicio}#como`}>Cómo funciona</a>
+        <a href={`${inicio}#factura-electronica`}>Factura electrónica</a>
+        <a href={`${inicio}#planes`}>Planes</a>
         <a href="https://app.contapp.com.co/login">Ingresar</a>
-        <a class="boton chico" href="#montaje">Pedir montaje</a>
+        <a class="boton chico" href={`${inicio}#montaje`}>Pedir montaje</a>
       </nav>
     </header>
 
@@ -164,6 +90,7 @@ const structuredData = JSON.stringify({
     <footer>
       <img src="https://static.contapp.com.co/contapp-web/logo.webp" alt="Contapp" width="136" height="50" loading="lazy" />
       <p><a href="mailto:ventas@contapp.com.co">ventas@contapp.com.co</a><br />314 553 5632<br />Armenia, Quindío</p>
+      <p><a href="/tiendas-de-ropa/">Software para tiendas de ropa</a><br /><a href="/tiendas-de-calzado/">Software para calzado</a></p>
       <p><a href="https://app.contapp.com.co/login">Ingresar a Contapp</a>{MIDE && <><br /><a href="/cookies/">Cookies</a></>}</p>
     </footer>
     {MIDE && <Medicion />}

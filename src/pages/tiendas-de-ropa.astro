@@ -1,0 +1,91 @@
+---
+import PaginaTienda from '../components/PaginaTienda.astro';
+import type { Pregunta } from '../config/esquema';
+
+const dialogos: Pregunta[] = [
+  ['¿La tienes en M?', 'Escribes camisa negra m y ves cuántas quedan, sin desdoblar media estantería.'],
+  ['¿Y en la otra tienda hay?', 'Ves lo que tiene cada tienda. Si allá queda, registras el traslado y la prenda pasa de un inventario al otro.'],
+  ['¿Me la cambias por una L?', 'Haces una nota crédito, la dejas como saldo a favor y con eso paga la otra prenda. Es una opción que activas en Configuración.'],
+  ['¿Me das factura electrónica?', 'Sale de la misma venta y va a la DIAN. No la vuelves a digitar en otro programa.'],
+];
+
+const faq: Pregunta[] = [
+  ['¿Qué software necesita una tienda de ropa pequeña?', 'Uno que cuente cada talla y color por separado y que venda y facture en el mismo paso. Con una sola tienda te alcanza el plan Emprendedor, que incluye dos usuarios, etiquetas y factura electrónica.'],
+  ['¿Puedo llevar el inventario de mi tienda de ropa en Excel?', 'Sí, mientras tengas pocas referencias y venda una sola persona. Se complica cuando cada talla es una fila que alguien debe restar a mano, o cuando dos personas venden al tiempo.'],
+  ['¿Puedo subir los productos que ya tengo en Excel?', 'Sí. Hay una plantilla para subir código, nombre, precio, costo y cantidad. La plantilla no arma las tallas: cada fila entra como un producto. Las tallas y colores se agregan al crear el producto en Contapp, y te ayudamos con ese montaje.'],
+  ['¿Sirve para una boutique, ropa infantil o ropa interior?', 'Sí. Las tallas las escribes tú: XS, 6-9 meses, 34B o talla única. Cada producto lleva las suyas.'],
+  ['¿Contapp es una app que tengo que instalar?', 'No hace falta instalar nada. Funciona en la nube y entras desde el navegador del computador, la tableta o el celular, con internet.'],
+  ['¿Puedo saber cuánto vendió cada vendedor?', 'Sí. Cada persona entra con su usuario y hay un informe de ventas y comisiones por vendedor.'],
+];
+
+const planilla = [
+  ['Camisa polo básica, blanca, S', 6],
+  ['Camisa polo básica, blanca, M', 9],
+  ['Camisa polo básica, blanca, L', 7],
+  ['Camisa polo básica, blanca, XL', 3],
+  ['Camisa polo básica, negra, S', 8],
+] as const;
+
+const pasos = [
+  { titulo: 'Haz la lista por modelo', texto: 'Anota cada modelo una sola vez: camisa polo básica, jean recto, vestido midi. Las tallas no son productos aparte.' },
+  { titulo: 'Escribe tus tallas y colores', texto: 'Usa los que manejas de verdad. Cada combinación queda con su propia cantidad y su propio código.' },
+  { titulo: 'Cuenta una tienda a la vez', texto: 'Registra lo que hay de cada talla. Si vendes mientras cuentas, esas ventas se respetan.' },
+  { titulo: 'Etiqueta antes de vender', texto: 'Imprime el código de cada talla y pégalo. Desde ahí, cada venta descuenta la prenda exacta.' },
+];
+---
+
+<PaginaTienda
+  ruta="/tiendas-de-ropa/"
+  nombre="Tiendas de ropa"
+  titulo="Software para tiendas de ropa: inventario por talla y color"
+  descripcion="Lleva el inventario de tu tienda de ropa por talla y color, imprime etiquetas, vende y factura ante la DIAN en un solo programa. Pruébalo 15 días gratis."
+  paraQuien="Para tiendas de ropa y boutiques en Colombia"
+  h1="Software para tiendas de ropa que cuenta cada talla y color"
+  entrada="Sabes cuántas quedan de cada talla en cada tienda. Vendes escaneando la etiqueta y la factura electrónica sale en la misma venta."
+  mostrador={{ titulo: 'Lo que te preguntan en el mostrador', dialogos }}
+  faq={faq}
+  cierre={{ titulo: 'Empieza con diez modelos', texto: 'No tienes que subir toda la tienda para probar. Carga los diez que más vendes, imprime sus etiquetas y haz un día de ventas. Si prefieres, te ayudamos a montar el inventario completo.' }}
+  otra={{ href: '/tiendas-de-calzado/', pregunta: '¿También vendes zapatos?', enlace: 'Mira el software para calzado' }}
+>
+  <section class="contraste">
+    <div>
+      <h2>Una camisa no es un producto: son doce</h2>
+      <p>Tres colores en cuatro tallas son doce cantidades distintas. En una planilla son doce filas que alguien tiene que restar a mano después de cada venta.</p>
+      <p>En Contapp es un solo producto con doce casillas. Escaneas la etiqueta y baja la que vendiste.</p>
+    </div>
+    <table class="planilla">
+      <caption>La misma camisa en una planilla</caption>
+      <thead><tr><th scope="col">Producto</th><th scope="col">Hay</th></tr></thead>
+      <tbody>
+        {planilla.map(([prenda, hay]) => (<tr><td>{prenda}</td><td>{hay}</td></tr>))}
+        <tr class="faltan"><td colspan="2">Y siete filas más, solo de esta camisa</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="como">
+    <h2>Cómo organizar el inventario de una tienda de ropa</h2>
+    <ol>
+      {pasos.map((p) => (<li><h3>{p.titulo}</h3><p>{p.texto}</p></li>))}
+    </ol>
+  </section>
+
+  <section class="pantalla">
+    <div>
+      <h2>Las etiquetas salen por talla</h2>
+      <p>Eliges el tamaño del papel y cuántas copias quieres de cada talla. Imprimes en térmica de 50 × 25 mm o 40 × 30 mm, o en hojas carta y A4.</p>
+      <p>Si tu proveedor ya trae código de barras, usas ese. Si no, Contapp genera uno para cada talla y color.</p>
+    </div>
+    <img src="/capturas/etiquetas.jpg" alt="Ventana de Contapp para imprimir etiquetas de una sudadera en tallas S, M y L, con las copias de cada una" width="504" height="390" loading="lazy" decoding="async" />
+  </section>
+
+  <section class="incluye">
+    <h2>Lo que ves al cerrar la semana</h2>
+    <dl>
+      <div><dt>Qué tallas reponer</dt><dd>Le pones un mínimo a cada talla y el informe de stock te muestra las que quedaron por debajo.</dd></div>
+      <div><dt>Qué se vendió y qué no</dt><dd>El informe por producto te dice qué salió, en qué tienda y en qué fechas.</dd></div>
+      <div><dt>Quién vendió</dt><dd>Las ventas de cada vendedor, con su comisión y descontando las notas crédito.</dd></div>
+      <div><dt>Quién te debe</dt><dd>Los créditos de tus clientes en un solo sitio, sin cuaderno.</dd></div>
+    </dl>
+  </section>
+</PaginaTienda>

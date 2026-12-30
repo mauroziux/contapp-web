@@ -1,5 +1,5 @@
 ---
-import { BORRADOR } from '../config/site';
+import { BORRADOR, REGISTRO } from '../config/site';
 import Base from '../layouts/Base.astro';
 import Factura from '../components/Factura.astro';
 import Secciones from '../components/Secciones.astro';
@@ -8,7 +8,6 @@ import Secciones from '../components/Secciones.astro';
 if (!BORRADOR) {
   return Astro.redirect('/', 308);
 }
-const registro = 'https://app.contapp.com.co/register?plan=emprendedor&period=monthly';
 ---
 
 <Base version="b">
@@ -19,7 +18,7 @@ const registro = 'https://app.contapp.com.co/register?plan=emprendedor&period=mo
       <p class="entrada">La IA de Contapp lee la factura de tu proveedor, reconoce tus productos y te ofrece crear los que faltan. Tú revisas y guardas.</p>
       <div class="acciones">
         <a class="boton" href="#montaje">Quiero que me monten la tienda</a>
-        <a class="enlace" href={registro}>Probar 15 días gratis</a>
+        <a class="enlace" href={REGISTRO}>Probar 15 días gratis</a>
       </div>
     </div>
     <Factura />

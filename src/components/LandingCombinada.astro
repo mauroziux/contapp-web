@@ -3,7 +3,7 @@ import Factura from './Factura.astro';
 import Matriz from './Matriz.astro';
 import Secciones from './Secciones.astro';
 import Capturas from './Capturas.astro';
-const registro = 'https://app.contapp.com.co/register?plan=emprendedor&period=monthly';
+import { REGISTRO } from '../config/site';
 ---
 
 <section class="portada">
@@ -12,7 +12,7 @@ const registro = 'https://app.contapp.com.co/register?plan=emprendedor&period=mo
     <h1>Sabes qué talla y color te queda en cada tienda</h1>
     <p class="entrada">Sin llamar a la otra tienda ni contar a mano. Contapp lleva tu inventario por talla y color, imprime tus etiquetas y factura ante la DIAN en la misma venta.</p>
     <div class="acciones">
-      <a class="boton" href={registro}>Probar 15 días gratis</a>
+      <a class="boton" href={REGISTRO}>Probar 15 días gratis</a>
       <a class="enlace" href="#montaje">¿Prefieres que te lo montemos? Te ayudamos con tu inventario.</a>
     </div>
     <a class="salto-ia" href="#con-ia"><span class="pronto">Muy pronto</span> Mira cómo la IA sube tu inventario desde la foto de una factura</a>
@@ -21,6 +21,14 @@ const registro = 'https://app.contapp.com.co/register?plan=emprendedor&period=mo
 </section>
 
 <Capturas />
+
+<section class="rubros">
+  <h2>¿Qué vendes?</h2>
+  <ul>
+    <li><a href="/tiendas-de-ropa/"><strong>Software para tiendas de ropa</strong> <span>Tallas y colores, etiquetas y cambios de prenda.</span></a></li>
+    <li><a href="/tiendas-de-calzado/"><strong>Software para calzado</strong> <span>Pares por número, para zapaterías con una o varias tiendas.</span></a></li>
+  </ul>
+</section>
 
 <section class="historia" id="con-ia">
   <p class="pronto">Muy pronto</p>

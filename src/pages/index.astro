@@ -3,8 +3,7 @@ import Base from '../layouts/Base.astro';
 import Matriz from '../components/Matriz.astro';
 import Secciones from '../components/Secciones.astro';
 import LandingCombinada from '../components/LandingCombinada.astro';
-import { BORRADOR } from '../config/site';
-const registro = 'https://app.contapp.com.co/register?plan=emprendedor&period=monthly';
+import { BORRADOR, REGISTRO } from '../config/site';
 ---
 
 {/* Publicable: la portada es la versión que aprobó el dueño (la combinada). En
@@ -18,7 +17,7 @@ const registro = 'https://app.contapp.com.co/register?plan=emprendedor&period=mo
       <p class="entrada">Factura electrónicamente ante la DIAN desde la misma caja, mientras Contapp lleva tu inventario prenda por prenda e imprime tus etiquetas.</p>
       <div class="acciones">
         <a class="boton" href="#montaje">Quiero que me monten la tienda</a>
-        <a class="enlace" href={registro}>Probar 15 días gratis</a>
+        <a class="enlace" href={REGISTRO}>Probar 15 días gratis</a>
       </div>
     </div>
     <Matriz />
