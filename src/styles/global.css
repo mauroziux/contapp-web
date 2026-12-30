@@ -139,7 +139,7 @@ footer { background: var(--petroleo); color: #fff; padding-block: 3rem; display:
   .muestra { margin-right: 0.3rem; }
   .celda { font-size: 1.2rem; }
   .pie-matriz { padding-right: 0; flex-direction: column; align-items: flex-start; }
-  .etiqueta { position: static; transform: none; margin: 1rem auto 0; box-shadow: 0 0.4rem 0.9rem rgb(4 32 38 / 0.18); }
+  .etiqueta { position: relative; inset: auto; transform: none; margin: 1rem auto 0; box-shadow: 0 0.4rem 0.9rem rgb(4 32 38 / 0.18); }
   .portada { padding-block: 2rem 2.5rem; }
   .como { padding-block: 3.5rem; }
   .como ol, .incluye dl { grid-template-columns: minmax(0, 1fr); }
@@ -361,3 +361,64 @@ button.boton:disabled { opacity: 0.6; cursor: default; }
 .legal .respuestas { margin-top: 0.9rem; }
 .legal dl { display: grid; gap: 1rem; }
 .legal dt { font-weight: 700; }
+
+/* ── Páginas por tipo de tienda ── */
+.densa .celda { font-size: 1.2rem; }
+.densa thead th:first-child { width: 28%; }
+
+.rubros { padding-block: 4rem; }
+.rubros ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; margin-top: 1.5rem; }
+.rubros a { display: block; border-top: 3px solid var(--petroleo); padding-block: 1.1rem; text-decoration: none; }
+.rubros strong { display: block; font-family: var(--titulos); font-size: 1.5rem; line-height: 1.2; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; text-decoration-color: var(--linea); }
+.rubros a:hover strong { text-decoration-color: var(--verde); }
+.rubros span { color: var(--gris); }
+
+.mostrador { padding-block: 8.5rem 4.5rem; }
+.mostrador dl { margin-top: 2rem; }
+.mostrador dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0.4rem 3rem; align-items: baseline; border-top: 1px solid var(--linea); padding-block: 1.4rem; }
+.mostrador dt { font-family: var(--titulos); font-weight: 700; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.15; color: var(--petroleo); }
+.mostrador dd { font-size: 1.1rem; max-width: 36rem; }
+
+.contraste { background: var(--niebla); padding-block: 4.5rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; }
+.contraste p { margin-top: 1rem; font-size: 1.1rem; max-width: 34rem; }
+.planilla { width: 100%; border-collapse: collapse; background: #fff; font-size: 0.95rem; }
+.planilla caption { text-align: left; font-weight: 600; color: var(--gris); padding-bottom: 0.5rem; }
+.planilla :is(th, td) { border: 1px solid var(--linea); padding: 0.5rem 0.75rem; text-align: left; }
+.planilla :is(th, td):last-child:not([colspan]) { text-align: right; width: 5rem; font-variant-numeric: tabular-nums; }
+.planilla thead th { background: #e1ecea; }
+.planilla .faltan td { color: var(--gris); }
+.planilla .agotado td { background: #fdecea; color: var(--rojo); font-weight: 700; }
+.planilla tfoot :is(th, td) { font-weight: 700; }
+.curva { max-width: 22rem; justify-self: center; }
+
+.pantalla { padding-block: 1rem 5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: center; }
+.pantalla p { margin-top: 1rem; max-width: 34rem; }
+.pantalla img { border: 1px solid var(--linea); border-radius: 0.6rem; justify-self: center; }
+.pantalla.ancha { grid-template-columns: minmax(0, 1fr); }
+.pantalla + .incluye { padding-top: 0; }
+
+.montaje a { color: inherit; }
+.montaje .boton { color: var(--tinta); }
+.montaje .otra { font-size: 1rem; }
+.montaje-accion .enlace { display: block; margin-top: 1rem; }
+
+.no-encontrada { max-width: 46rem; padding-block: 4rem 6rem; margin-inline: auto; box-sizing: content-box; }
+.no-encontrada p { margin-top: 1rem; font-size: 1.15rem; }
+.no-encontrada ul { margin: 1.25rem 0 0 1.2rem; display: grid; gap: 0.5rem; }
+
+@media (max-width: 62rem) {
+  .contraste, .pantalla { grid-template-columns: minmax(0, 1fr); }
+  .curva { justify-self: start; }
+  .pantalla img { justify-self: start; }
+}
+@media (max-width: 40rem) {
+  .rubros ul, .mostrador dl > div { grid-template-columns: minmax(0, 1fr); }
+  .mostrador { padding-block: 3.5rem 3rem; }
+  .contraste { padding-block: 3.5rem; }
+  /* Completa no se lee en un celular: se muestra la parte del producto y su cantidad. */
+  .pantalla.ancha img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 40% 0; }
+  .pantalla { padding-bottom: 2rem; }
+  .densa table { border-spacing: 0.2rem; }
+  .densa .celda { font-size: 1.05rem; padding-block: 0.75rem; }
+  .densa tbody th { font-size: 0.78rem; }
+}

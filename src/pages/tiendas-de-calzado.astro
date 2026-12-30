@@ -1,0 +1,94 @@
+---
+import PaginaTienda from '../components/PaginaTienda.astro';
+import type { Pregunta } from '../config/esquema';
+
+const numeros = ['36', '37', '38', '39', '40', '41'];
+const inicial = [
+  [[4, 1, 0, 2, 5, 6], [5, 2, 1, 1, 4, 3], [3, 4, 2, 0, 3, 4]],
+  [[2, 3, 2, 1, 0, 2], [1, 0, 4, 3, 2, 5], [4, 2, 1, 2, 1, 0]],
+];
+const blancoCentro = inicial[0][0];
+const totalBlanco = blancoCentro.reduce((a, b) => a + b, 0);
+
+const matriz = {
+  producto: 'Tenis urbano',
+  precio: '$159.900',
+  tallas: numeros,
+  colores: [
+    { nombre: 'Blanco', hex: '#ffffff' },
+    { nombre: 'Negro', hex: '#16191d' },
+    { nombre: 'Miel', hex: '#b5713a' },
+  ],
+  inicial,
+  guion: [[1, 1], [0, 2], [1, 2], [2, 4], [0, 1]] as [number, number][],
+};
+
+const dialogos: Pregunta[] = [
+  ['¿Los tiene en 38?', 'Escribes tenis urbano 38 y sabes cuántos pares quedan antes de ir a buscarlos a la bodega.'],
+  ['¿Y en negro, o en 39?', 'Ves los demás números y colores de la misma referencia, y ofreces otro par en vez de perder la venta.'],
+  ['¿En la otra sede hay?', 'Ves los pares que tiene cada tienda. Si los traes, registras el traslado y cada inventario queda al día.'],
+  ['Me quedaron pequeños', 'Haces una nota crédito y, si activas el saldo a favor en Configuración, con eso paga el número que sí le queda.'],
+];
+
+const faq: Pregunta[] = [
+  ['¿Contapp maneja medias tallas?', 'Sí. Los números los escribes tú: 37, 37.5, 38 o los que use la marca. Cada uno lleva su propia cantidad.'],
+  ['¿Sirve si vendo zapatos, bolsos y ropa?', 'Sí. Cada producto lleva las tallas y colores que necesite, y un bolso puede ir sin talla.'],
+  ['¿Pongo la etiqueta en la caja o en el zapato?', 'Donde te sirva. Eliges cuántas copias imprimir de cada número, así que puedes poner una en la caja y otra en el zapato de exhibición.'],
+  ['¿Qué hago si la caja ya trae código de barras?', 'Lo registras en ese número y vendes escaneando la caja. Si no trae, Contapp genera uno.'],
+  ['¿Puedo controlar varias zapaterías?', 'Sí. Cada tienda tiene su inventario y su caja, y registras los traslados entre ellas. El plan Empresarial incluye dos tiendas y el plan Franquicias, tres.'],
+  ['¿Sirve para una fábrica de calzado?', 'No. Contapp es para quien vende calzado. No maneja modelado, materiales ni órdenes de producción.'],
+];
+
+const pasos = [
+  { titulo: 'Cuenta pares, no cajas', texto: 'Abre cada caja y confirma que estén los dos zapatos y que sean del número que dice la tapa.' },
+  { titulo: 'Crea la referencia una vez', texto: 'Tenis urbano es un solo producto. Le agregas sus números y sus colores, y cada par queda en su casilla.' },
+  { titulo: 'Un código para cada número', texto: 'Usa el de la caja o imprime el que genera Contapp. Al escanearlo entra el par exacto a la venta.' },
+  { titulo: 'Vuelve a contar por partes', texto: 'Cuenta una marca o una estantería a la vez, sin cerrar. Lo que vendas mientras cuentas se respeta.' },
+];
+---
+
+<PaginaTienda
+  ruta="/tiendas-de-calzado/"
+  nombre="Tiendas de calzado"
+  titulo="Software para calzado y zapaterías: inventario por talla"
+  descripcion="Controla el inventario de zapatos por número y color en cada tienda, vende con código de barras y factura ante la DIAN. Prueba Contapp 15 días gratis."
+  paraQuien="Para zapaterías y tiendas de calzado en Colombia"
+  h1="Software para calzado que sabe qué números te quedan"
+  entrada="Cada referencia con sus números y colores, en cada tienda. Respondes antes de ir a la bodega, escaneas la caja y facturas en la misma venta."
+  matriz={matriz}
+  mostrador={{ titulo: 'Lo que te piden en la zapatería', dialogos }}
+  faq={faq}
+  cierre={{ titulo: 'Pruébalo con una sola marca', texto: 'Carga los números de una marca, etiqueta sus cajas y vende un día con ella. Así sabes si te sirve antes de pasar toda la zapatería. Si prefieres, te ayudamos a montar el inventario completo.' }}
+  otra={{ href: '/tiendas-de-ropa/', pregunta: '¿También vendes ropa?', enlace: 'Mira el software para tiendas de ropa' }}
+>
+  <section class="contraste">
+    <div>
+      <h2>Hay {totalBlanco} pares, pero ninguno en 38</h2>
+      <p>Si solo miras el total de la referencia, parece que hay de sobra. Pero el cliente no compra {totalBlanco} pares: compra un número.</p>
+      <p>Contapp te muestra cada número por separado. Le pones un mínimo a cada uno y el informe de stock te dice cuáles quedaron por debajo.</p>
+    </div>
+    <table class="planilla curva">
+      <caption>Tenis urbano blanco, tienda Centro</caption>
+      <thead><tr><th scope="col">Número</th><th scope="col">Pares</th></tr></thead>
+      <tbody>
+        {numeros.map((n, i) => (<tr class:list={[{ agotado: blancoCentro[i] === 0 }]}><td>{n}</td><td>{blancoCentro[i]}</td></tr>))}
+      </tbody>
+      <tfoot><tr><th scope="row">Total</th><td>{totalBlanco}</td></tr></tfoot>
+    </table>
+  </section>
+
+  <section class="como">
+    <h2>Cómo hacer el inventario de una tienda de zapatos</h2>
+    <ol>
+      {pasos.map((p) => (<li><h3>{p.titulo}</h3><p>{p.texto}</p></li>))}
+    </ol>
+  </section>
+
+  <section class="pantalla ancha">
+    <div>
+      <h2>Una referencia, todos sus números</h2>
+      <p>Así se ve un zapato en Contapp: cuántos pares quedan de cada número en la tienda. Los datos son de ejemplo.</p>
+    </div>
+    <img src="/capturas/inventario.jpg" alt="Inventario de un zapato en Contapp: 4 pares en 38, 6 en 39, 6 en 40, 3 en 41 y 2 en 42" width="1309" height="392" loading="lazy" decoding="async" />
+  </section>
+</PaginaTienda>

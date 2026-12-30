@@ -22,6 +22,9 @@ export const WHATSAPP = WHATSAPP_ENV === '' ? '3145535632' : WHATSAPP_ENV;
 /** Número listo para un enlace `wa.me` (solo dígitos, con indicativo de Colombia). */
 export const WHATSAPP_LINK = `https://wa.me/57${WHATSAPP.replace(/\D/g, '')}`;
 
+/** Registro con el plan de entrada; la prueba de 15 días empieza ahí. */
+export const REGISTRO = 'https://app.contapp.com.co/register?plan=emprendedor&period=monthly';
+
 /**
  * Medición de la publicidad: píxel de Meta y Google Analytics 4.
  *

@@ -44,6 +44,11 @@ jobs:
           PUBLIC_GA4_ID: ${{ vars.PUBLIC_GA4_ID }}
         run: npm run build
 
+      # Un borrador lleva noindex a propósito: ahí no hay nada que revisar.
+      - name: Check what Google will see
+        if: ${{ (vars.PUBLIC_BORRADOR || '0') == '0' }}
+        run: npm run check
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:

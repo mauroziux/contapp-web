@@ -1,6 +1,12 @@
 ---
+import { BORRADOR } from '../config/site';
 import Base from '../layouts/Base.astro';
 import LandingCombinada from '../components/LandingCombinada.astro';
+
+// Publicada, esta versión es el inicio: aquí sería una copia para Google.
+if (!BORRADOR) {
+  return Astro.redirect('/', 308);
+}
 ---
 
 <Base version="c">

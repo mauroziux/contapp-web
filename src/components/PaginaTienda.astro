@@ -1,0 +1,73 @@
+---
+/**
+ * Página para un tipo de tienda: portada con su propio ejemplo, lo que preguntan
+ * los clientes en el mostrador, el contenido de la página (slot), preguntas
+ * frecuentes y cierre.
+ *
+ * Cada página necesita textos propios. Dos páginas con el mismo texto y otra
+ * palabra en el título son, para Google, páginas puerta.
+ */
+import type { ComponentProps } from 'astro/types';
+import Base from '../layouts/Base.astro';
+import Matriz from './Matriz.astro';
+import { REGISTRO, WHATSAPP_LINK } from '../config/site';
+import { esquemaPagina, type Pregunta } from '../config/esquema';
+
+interface Props {
+  ruta: string;
+  /** Nombre corto, para la ruta de navegación. */
+  nombre: string;
+  titulo: string;
+  descripcion: string;
+  paraQuien: string;
+  h1: string;
+  entrada: string;
+  matriz?: ComponentProps<typeof Matriz>;
+  mostrador: { titulo: string; dialogos: ReadonlyArray<Pregunta> };
+  faq: ReadonlyArray<Pregunta>;
+  cierre: { titulo: string; texto: string };
+  otra: { href: string; pregunta: string; enlace: string };
+}
+const { ruta, nombre, titulo, descripcion, paraQuien, h1, entrada, matriz = {}, mostrador, faq, cierre, otra } = Astro.props;
+---
+
+<Base ruta={ruta} titulo={titulo} descripcion={descripcion} esquema={esquemaPagina({ ruta, nombre, titulo, descripcion, faq })}>
+  <section class="portada">
+    <div class="portada-texto">
+      <p class="para-quien">{paraQuien}</p>
+      <h1>{h1}</h1>
+      <p class="entrada">{entrada}</p>
+      <div class="acciones">
+        <a class="boton" href={REGISTRO}>Probar 15 días gratis</a>
+        <a class="enlace" href="/#planes">Ver planes y precios</a>
+      </div>
+    </div>
+    <Matriz {...matriz} />
+  </section>
+
+  <section class="mostrador">
+    <h2>{mostrador.titulo}</h2>
+    <dl>
+      {mostrador.dialogos.map(([pregunta, respuesta]) => (<div><dt>{pregunta}</dt><dd>{respuesta}</dd></div>))}
+    </dl>
+  </section>
+
+  <slot />
+
+  <section class="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    {faq.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}
+  </section>
+
+  <section class="montaje">
+    <div>
+      <h2>{cierre.titulo}</h2>
+      <p>{cierre.texto}</p>
+      <p class="otra">{otra.pregunta} <a href={otra.href}>{otra.enlace}</a></p>
+    </div>
+    <div class="montaje-accion">
+      <a class="boton claro" href={REGISTRO}>Probar 15 días gratis</a>
+      <a class="enlace" href={WHATSAPP_LINK} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </section>
+</Base>
