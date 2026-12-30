@@ -417,7 +417,7 @@ button.boton:disabled { opacity: 0.6; cursor: default; }
   .contraste { padding-block: 3.5rem; }
   /* Completa no se lee en un celular: se muestra la parte del producto y su cantidad. */
   .pantalla.ancha img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 40% 0; }
-  .pantalla { padding-bottom: 2rem; }
+  .pantalla { padding-bottom: 3.5rem; }
   .densa table { border-spacing: 0.2rem; }
   .densa .celda { font-size: 1.05rem; padding-block: 0.75rem; }
   .densa tbody th { font-size: 0.78rem; }
