@@ -11,7 +11,7 @@ const descripcion = 'Descarga la última versión de Contapp Caja, el POS que si
 const archivos = 'https://static.contapp.com.co/caja/';
 const sistemas = [
   { id: 'windows', nombre: 'Windows', boton: 'Descargar para Windows', archivo: 'Instalar-Contapp-Caja.exe', pide: 'Windows 10 u 11 de 64 bits' },
-  { id: 'mac', nombre: 'Mac', boton: 'Descargar para Mac', archivo: 'Contapp-Caja.zip', pide: 'Chip Apple (M1 o más nuevo) y macOS 15 o más nuevo' },
+  { id: 'mac', nombre: 'Mac', boton: 'Descargar para Mac', archivo: 'Instalar-Contapp-Caja.dmg', pide: 'Chip Apple (M1 o más nuevo) y macOS 15 o más nuevo' },
 ] as const;
 
 const faq = [
@@ -52,15 +52,16 @@ const faq = [
   <section class="paso-guia" id="mac">
     <h2>Instalarla en Mac</h2>
     <ol class="dian-flujo">
-      <li><h3>Abre el archivo descargado</h3><p>En la misma carpeta aparece «Contapp Caja».</p></li>
-      <li><h3>Pásala a Aplicaciones</h3><p>Arrástrala antes de abrirla: desde Descargas no se puede actualizar sola.</p></li>
-      <li><h3>Ábrela</h3><p>La primera vez, el Mac pregunta si quieres abrir una app descargada de internet. Toca «Abrir».</p></li>
+      <li><h3>Abre el archivo descargado</h3><p>Sale una ventana con Contapp Caja y la carpeta Aplicaciones.</p></li>
+      <li><h3>Arrastra Contapp Caja a Aplicaciones</h3><p>Sigue la flecha. Si ya la tenías, ciérrala antes y toca «Reemplazar».</p></li>
+      <li><h3>Ábrela desde Aplicaciones</h3><p>La primera vez, el Mac pregunta si quieres abrir una app descargada de internet. Toca «Abrir».</p></li>
     </ol>
+    <div class="fotos"><figure><img src="/caja/arrastrar.jpg" width="660" height="388" loading="lazy" alt="Ventana del instalador: el icono de Contapp Caja, una flecha y la carpeta Aplicaciones" /></figure></div>
   </section>
 
   <section class="paso-guia" id="actualizaciones">
     <h2>Cómo se actualiza</h2>
-    <p>Cuando sale una versión nueva, la caja la baja mientras vendes y te avisa arriba, en amarillo. Tocas «Actualizar ahora» y vuelve a abrir en unos segundos. Si no lo haces, se instala la próxima vez que la abras.</p>
+    <p>Cuando sale una versión nueva, la caja la baja mientras vendes y la instala sola cuando la cierras, o cuando lleva diez minutos sin usarse. No tienes que descargar nada otra vez.</p>
     <p>Nunca se cierra sola en medio de una venta, y todo lo guardado sigue igual.</p>
   </section>
 
