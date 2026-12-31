@@ -109,11 +109,11 @@ export type Plan = { id: string; nombre: string; para: string; mes: number; anio
 
 export const PLANES: Plan[] = [
   { id: 'emprendedor', nombre: 'Emprendedor', para: 'Para empezar con una tienda.', mes: 59000, anio: 590000,
-    incluye: ['1 tienda y 2 usuarios', 'Factura electrónica DIAN', 'Hasta 2.000 facturas al mes por tienda, sin costo aparte', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo'] },
+    incluye: ['1 tienda y 2 usuarios', 'Factura electrónica DIAN', 'Caja para Windows y Mac que vende sin internet', 'Hasta 2.000 facturas al mes por tienda, sin costo aparte', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo'] },
   { id: 'empresarial', nombre: 'Empresarial', para: 'Para crecer con dos tiendas.', mes: 119000, anio: 1190000,
-    incluye: ['2 tiendas y 5 usuarios', 'Factura electrónica DIAN', 'Hasta 2.000 facturas al mes por tienda, sin costo aparte', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo y teléfono'] },
+    incluye: ['2 tiendas y 5 usuarios', 'Factura electrónica DIAN', 'Caja para Windows y Mac que vende sin internet', 'Hasta 2.000 facturas al mes por tienda, sin costo aparte', 'Certificado de firma digital incluido en el plan anual', 'Soporte por correo y teléfono'] },
   { id: 'franquicias', nombre: 'Franquicias', para: 'Para varias tiendas.', mes: 179000, anio: 1790000,
-    incluye: ['3 tiendas (tienda adicional: $50.000)', 'Usuarios sin límite', 'Factura electrónica DIAN', 'Hasta 2.000 facturas al mes por tienda, sin costo aparte', 'Certificado de firma digital incluido en el plan anual', 'Soporte prioritario'] },
+    incluye: ['3 tiendas (tienda adicional: $50.000)', 'Usuarios sin límite', 'Factura electrónica DIAN', 'Caja para Windows y Mac que vende sin internet', 'Hasta 2.000 facturas al mes por tienda, sin costo aparte', 'Certificado de firma digital incluido en el plan anual', 'Soporte prioritario'] },
 ];
 
 /** Preguntas frecuentes: las muestra la página y las lee Schema.org (FAQPage). */

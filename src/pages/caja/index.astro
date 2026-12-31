@@ -13,6 +13,7 @@ const pedir = `${WHATSAPP_LINK}?text=${encodeURIComponent('Hola, quiero instalar
 const video = { nombre: 'Un turno completo con Contapp Caja', archivo: '/caja/contapp-caja.mp4', miniatura: '/caja/video.jpg', fecha: '2026-12-31T12:00:00-05:00', dura: 60 };
 
 const faq = [
+  ['¿Cuánto cuesta la caja?', 'No tiene costo aparte: viene incluida en los tres planes de Contapp, el Emprendedor, el Empresarial y el Franquicias.'],
   ['¿Cuánto tiempo puedo vender sin internet?', 'Hasta 24 horas seguidas. Después la caja te pide conectarte un momento para actualizar productos y precios. Lo que ya vendiste sigue guardado en el computador.'],
   ['¿Pierdo las ventas si se apaga el computador?', 'No. Cada venta queda guardada en el computador apenas la confirmas, y se envía a Contapp cuando la caja vuelve a abrir con internet.'],
   ['¿Qué pasa con la factura electrónica si no hay internet?', 'La venta se guarda de una vez y Contapp emite la factura electrónica cuando la recibe, al volver la conexión.'],
@@ -100,10 +101,10 @@ const faq = [
     <div>
       <h2>La instalamos contigo</h2>
       <p>Cuéntanos qué computador, impresora y cajón tienes. Te acompañamos a dejarla vendiendo.</p>
+      <p>Viene incluida en todos los planes, sin costo aparte. <a href="/#planes">Ver planes</a></p>
       <p class="otra">¿Todavía no usas Contapp? <a href={REGISTRO}>Pruébalo 15 días gratis</a></p>
       {BORRADOR && (
         <ul class="pendientes" aria-label="Pendiente por confirmar">
-          <li>Si la caja viene incluida en todos los planes o tiene costo aparte</li>
           <li>Prueba en un computador con Windows real, con impresora y cajón</li>
         </ul>
       )}
