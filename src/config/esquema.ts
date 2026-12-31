@@ -107,8 +107,11 @@ export const esquemaInicio = (faq: ReadonlyArray<Pregunta>) => grafo(
   migas(['Contapp', `${SITIO}/`]),
 );
 
+/** Un video publicado en la misma página. `dura` en segundos. */
+type Video = { nombre: string; archivo: string; miniatura: string; fecha: string; dura: number };
+
 /** Una página para un tipo de tienda. El producto y sus precios se describen en el inicio. */
-export const esquemaPagina = (p: { ruta: string; nombre: string; titulo: string; descripcion: string; faq: ReadonlyArray<Pregunta> }) => {
+export const esquemaPagina = (p: { ruta: string; nombre: string; titulo: string; descripcion: string; faq: ReadonlyArray<Pregunta>; video?: Video }) => {
   const url = SITIO + p.ruta;
   return grafo(
     {
@@ -122,6 +125,17 @@ export const esquemaPagina = (p: { ruta: string; nombre: string; titulo: string;
       about: { '@id': `${SITIO}/#app` },
       publisher: ORGANIZACION,
     },
+    ...(p.video ? [{
+      '@type': 'VideoObject',
+      name: p.video.nombre,
+      description: p.descripcion,
+      thumbnailUrl: SITIO + p.video.miniatura,
+      contentUrl: SITIO + p.video.archivo,
+      uploadDate: p.video.fecha,
+      duration: `PT${p.video.dura}S`,
+      inLanguage: 'es-CO',
+      publisher: ORGANIZACION,
+    }] : []),
     preguntas(url, p.faq),
     migas(['Contapp', `${SITIO}/`], [p.nombre, url]),
   );

@@ -11,6 +11,8 @@ interface Props {
   ruta?: string;
   titulo?: string;
   descripcion?: string;
+  /** Imagen al compartir el enlace (1200 × 630). */
+  imagen?: string;
   /** Datos estructurados. `null` en las páginas que no deben salir en buscadores. */
   esquema?: object | null;
 }
@@ -19,6 +21,7 @@ const {
   ruta = '/',
   titulo = 'Contapp: sistema POS para tiendas de ropa y calzado',
   descripcion = 'Sistema POS para tiendas de ropa y calzado en Colombia: inventario por talla y color en cada tienda, etiquetas con código de barras y facturación electrónica.',
+  imagen = '/og-image.png',
   esquema = esquemaInicio(FAQ),
 } = Astro.props;
 const url = SITIO + ruta;
@@ -45,7 +48,7 @@ const versiones = [
     <meta property="og:url" content={url} />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
-    <meta property="og:image" content="https://contapp.com.co/og-image.png" />
+    <meta property="og:image" content={SITIO + imagen} />
     <meta property="og:locale" content="es_CO" />
     <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
@@ -55,7 +58,7 @@ const versiones = [
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={titulo} />
     <meta name="twitter:description" content={descripcion} />
-    <meta name="twitter:image" content="https://contapp.com.co/og-image.png" />
+    <meta name="twitter:image" content={SITIO + imagen} />
     {esquema && <script type="application/ld+json" set:html={JSON.stringify(esquema)} />}
     <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|figtree:400,500,600,700&display=swap" />
   </head>
@@ -90,7 +93,7 @@ const versiones = [
     <footer>
       <img src="https://static.contapp.com.co/contapp-web/logo.webp" alt="Contapp" width="136" height="50" loading="lazy" />
       <p><a href="mailto:ventas@contapp.com.co">ventas@contapp.com.co</a><br />314 553 5632<br />Armenia, Quindío</p>
-      <p><a href="/tiendas-de-ropa/">Software para tiendas de ropa</a><br /><a href="/tiendas-de-calzado/">Software para calzado</a></p>
+      <p><a href="/tiendas-de-ropa/">Software para tiendas de ropa</a><br /><a href="/tiendas-de-calzado/">Software para calzado</a><br /><a href="/caja/">POS sin internet</a><br /><a href="/caja/guia/">Guía de la caja</a></p>
       <p><a href="https://app.contapp.com.co/login">Ingresar a Contapp</a>{MIDE && <><br /><a href="/cookies/">Cookies</a></>}</p>
     </footer>
     {MIDE && <Medicion />}

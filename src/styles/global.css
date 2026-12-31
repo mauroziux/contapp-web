@@ -444,3 +444,69 @@ button.boton:disabled { opacity: 0.6; cursor: default; }
   .densa .celda { font-size: 1.05rem; padding-block: 0.75rem; }
   .densa tbody th { font-size: 0.78rem; }
 }
+
+/* ── Contapp Caja ── */
+.portada-caja { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 3rem; padding-block: 3rem 4.5rem; }
+.portada-caja h1 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); }
+.red-caja .periodo { background: rgb(255 255 255 / 0.12); }
+.red-caja .periodo button { color: #fff; font-size: 1rem; }
+.red-caja .periodo button[aria-pressed='true'] { background: var(--amarillo); color: var(--tinta); }
+.red-caja figure { margin-top: 0.9rem; }
+.red-caja figure[hidden] { display: none; }
+.red-caja img { display: block; width: 100%; border-radius: 0.6rem; }
+.red-caja figcaption { margin-top: 0.75rem; font-weight: 600; font-size: 1.1rem; }
+
+.video-caja { background: var(--niebla); padding-block: 4.5rem; text-align: center; }
+.video-caja h2 + p { margin-top: 0.6rem; font-size: 1.15rem; }
+.video-caja video { display: block; width: 100%; max-width: 68rem; height: auto; margin: 1.75rem auto 0; border-radius: 0.8rem; background: var(--petroleo); }
+.video-caja .aclara { margin-top: 0.9rem; color: var(--gris); font-size: 0.95rem; }
+
+.contraste.sin-internet { background: #fff; }
+.sin-internet .planilla tbody th { font-weight: 500; }
+.sin-internet .planilla td { font-weight: 700; color: var(--verde); }
+.sin-internet .planilla :is(th, td):last-child { width: 8.5rem; }
+.sin-internet .planilla .agotado :is(th, td) { background: #fdecea; color: var(--rojo); }
+.pantalla.cajas { padding-block: 0 4.5rem; }
+
+.caja-inicio img { display: block; width: 100%; border-radius: 0.6rem; }
+.caja-inicio .boton { margin-top: 0.75rem; color: var(--tinta); }
+.caja-inicio + .historia { padding-block: 4rem; }
+
+.guia-portada { background: var(--petroleo); color: #fff; padding-block: 3rem 2.5rem; }
+.guia-portada nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+.guia-portada nav a { border: 1px solid rgb(255 255 255 / 0.4); border-radius: 0.4rem; padding: 0.5rem 0.9rem; font-weight: 600; text-decoration: none; }
+.guia-portada nav a:hover { background: rgb(255 255 255 / 0.12); }
+.paso-guia { padding-block: 3.5rem 0; scroll-margin-top: 1rem; }
+.paso-guia > p { margin-top: 0.9rem; font-size: 1.1rem; max-width: 46rem; }
+.paso-guia .dian-flujo { margin-top: 1.75rem; max-width: 46rem; }
+.paso-guia dl { margin-top: 1.25rem; }
+.paso-guia dl > div { border-top: 1px solid var(--linea); padding-block: 0.9rem; display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 0.25rem 1.5rem; }
+.paso-guia dt { font-weight: 700; }
+.fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 1.5rem; }
+.fotos .ancha { grid-column: 1 / -1; max-width: 60rem; }
+.fotos img { display: block; width: 100%; border: 1px solid var(--linea); border-radius: 0.6rem; }
+.fotos figcaption { margin-top: 0.6rem; color: var(--gris); }
+.nota-guia { margin-top: 1.75rem; max-width: 46rem; }
+.guia-portada ~ .preguntas { padding-top: 3.5rem; }
+
+@media (max-width: 62rem) { .portada-caja { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 40rem) {
+  .video-caja { padding-block: 3rem; }
+  .fotos, .paso-guia dl > div { grid-template-columns: minmax(0, 1fr); }
+  /* Completa no se lee en un celular: la portada muestra la venta, que es lo que cuenta. */
+  .caja-inicio img, [data-momento='sin'] img { aspect-ratio: 23 / 20; object-fit: cover; object-position: 100% 0; }
+  [data-momento='con'] img, [data-momento='vuelve'] img { aspect-ratio: 23 / 20; object-fit: cover; object-position: 0 0; }
+}
+@media print {
+  .barra, footer, .guia-portada nav, .aviso-cookies { display: none; }
+  .guia-portada { background: none; color: var(--tinta); padding-block: 0 1rem; }
+  .guia-portada .entrada { color: var(--gris); }
+  .paso-guia { padding-block: 1.25rem 0; }
+  .guia-portada .para-quien { color: var(--petroleo); margin-bottom: 0.5rem; }
+  .guia-portada .entrada { margin-top: 0.75rem; max-width: none; }
+  .fotos .ancha { max-width: 30rem; }
+  .fotos figure, .dian-flujo li, .paso-guia dl > div, .preguntas details { break-inside: avoid; }
+  .paso-guia > p { break-inside: avoid; }
+  .paso-guia h2, .paso-guia > p, .preguntas h2 { break-after: avoid; }
+  .guia-portada ~ .preguntas { padding-block: 1.25rem 0; }
+}
