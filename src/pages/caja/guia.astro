@@ -13,7 +13,7 @@ const ayuda = [
   ['Un producto no aparece en la caja', 'Revisa que tenga existencias en esa tienda. Si la caja avisó que hay productos con datos que no entiende, escríbele a soporte: los demás se siguen vendiendo.'],
   ['Se dañó el computador', 'Instala la caja en otro, entra como administrador, escoge la misma caja y toca «Usarla en este computador». El turno abierto continúa ahí. Lo que el computador dañado no alcanzó a enviar sigue guardado en él.'],
   ['Un usuario no puede vender', 'Revisa en Contapp que tenga permiso para crear ventas.'],
-  ['Hay una versión nueva', 'La caja te avisa. Instálala encima de la anterior: tus ventas y tu configuración se conservan.'],
+  ['Hay una versión nueva', 'La caja la baja sola y te avisa. Toca «Actualizar ahora», o espera: se instala la próxima vez que la abras. Tus ventas y tu configuración se conservan.'],
 ] as const;
 ---
 
@@ -30,7 +30,7 @@ const ayuda = [
     <p>Lo hace un administrador, con internet.</p>
     <ol class="dian-flujo">
       <li><h3>Crea la caja en Contapp</h3><p>Entra a Caja › Cajas instaladas. Enciende «Vender sin conexión» en tu tienda y toca «Agregar caja». Crea una por cada computador que vaya a vender.</p></li>
-      <li><h3>Instala Contapp Caja</h3><p>Abre el instalador que te dio Contapp. Necesitas Windows 10 u 11 de 64 bits, o un Mac con chip Apple y macOS 15 o más nuevo. Si Windows muestra «Windows protegió su PC», toca «Más información» y luego «Ejecutar de todas formas».</p></li>
+      <li><h3>Instala Contapp Caja</h3><p><a href="/caja/descargar/">Descárgala</a> en ese computador y abre el archivo. Necesitas Windows 10 u 11 de 64 bits, o un Mac con chip Apple y macOS 15 o más nuevo. Si Windows muestra «Windows protegió su PC», toca «Más información» y luego «Ejecutar de todas formas».</p></li>
       <li><h3>Entra como administrador</h3><p>Con el mismo correo y la misma contraseña de Contapp.</p></li>
       <li><h3>Escoge qué caja es</h3><p>Toca «Caja 1», «Caja 2» o la que corresponda. Desde ahí, ese computador vende siempre en esa tienda.</p></li>
       <li><h3>Sal y deja entrar al cajero</h3><p>Cada cajero entra con su propio usuario de Contapp, que debe tener permiso para crear ventas.</p></li>

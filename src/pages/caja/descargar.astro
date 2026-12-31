@@ -1,0 +1,90 @@
+---
+import Base from '../../layouts/Base.astro';
+import { REGISTRO, WHATSAPP_LINK } from '../../config/site';
+import { esquemaPagina } from '../../config/esquema';
+
+const ruta = '/caja/descargar/';
+const nombre = 'Descargar Contapp Caja';
+const titulo = 'Descargar Contapp Caja para Windows y Mac';
+const descripcion = 'Descarga la última versión de Contapp Caja, el POS que sigue vendiendo sin internet. Para Windows 10 y 11 de 64 bits y Mac con chip Apple.';
+// Nombres que no cambian: cada versión reemplaza estos dos archivos (compilacion/publicar.sh de contapp-caja). Así la página no se toca.
+const archivos = 'https://static.contapp.com.co/caja/';
+const sistemas = [
+  { id: 'windows', nombre: 'Windows', boton: 'Descargar para Windows', archivo: 'Instalar-Contapp-Caja.exe', pide: 'Windows 10 u 11 de 64 bits' },
+  { id: 'mac', nombre: 'Mac', boton: 'Descargar para Mac', archivo: 'Contapp-Caja.zip', pide: 'Chip Apple (M1 o más nuevo) y macOS 15 o más nuevo' },
+] as const;
+
+const faq = [
+  ['¿Cómo sé si mi Windows es de 64 bits?', 'Entra a Configuración › Sistema › Información y busca «Tipo de sistema». Todos los Windows 11 lo son.'],
+  ['¿Cómo sé si mi Mac tiene chip Apple?', 'En el menú de la manzana, entra a «Acerca de este Mac». Debe decir «Chip Apple» y no «Procesador Intel».'],
+  ['¿Cuánto cuesta?', 'No tiene costo aparte: viene incluida en los tres planes de Contapp.'],
+  ['¿Puedo instalarla en varios computadores?', 'Sí. Cada computador es una caja distinta. Créalas primero en Contapp, en Caja › Cajas instaladas.'],
+  ['Ya la tengo. ¿La descargo otra vez para actualizarla?', 'Desde la versión 0.7.4 se actualiza sola. Si la tuya es anterior, descárgala una última vez e instálala encima: tus ventas y tu configuración se conservan.'],
+] as const;
+---
+
+<Base ruta={ruta} titulo={titulo} descripcion={descripcion} imagen="/caja/og.jpg" esquema={esquemaPagina({ ruta, nombre, titulo, descripcion, faq })}>
+  <section class="guia-portada">
+    <p class="para-quien"><a href="/caja/">Contapp Caja</a></p>
+    <h1>Descarga la caja</h1>
+    <p class="entrada">Siempre bajas la última versión. Después, la caja se actualiza sola.</p>
+    <div class="descargas">
+      {sistemas.map((s) => (
+        <div data-sistema={s.id}>
+          <h2>{s.nombre}</h2>
+          <p>{s.pide}</p>
+          <a class="boton" href={archivos + s.archivo}>{s.boton}</a>
+        </div>
+      ))}
+    </div>
+    <p class="en-celular">Abre esta página en el computador donde vas a cobrar: contapp.com.co/caja/descargar</p>
+  </section>
+
+  <section class="paso-guia" id="windows">
+    <h2>Instalarla en Windows</h2>
+    <ol class="dian-flujo">
+      <li><h3>Conserva el archivo</h3><p>Si el navegador avisa que no se descarga habitualmente, abre el menú «…» junto al archivo y toca «Conservar». Si vuelve a preguntar, abre la flecha y toca «Conservar de todos modos».</p></li>
+      <li><h3>Ábrelo</h3><p>Si sale «Windows protegió su PC», toca «Más información» y luego «Ejecutar de todas formas».</p></li>
+      <li><h3>Sigue el instalador hasta el final</h3><p>Queda un acceso directo en el escritorio. No pide permiso de administrador.</p></li>
+    </ol>
+  </section>
+
+  <section class="paso-guia" id="mac">
+    <h2>Instalarla en Mac</h2>
+    <ol class="dian-flujo">
+      <li><h3>Abre el archivo descargado</h3><p>En la misma carpeta aparece «Contapp Caja».</p></li>
+      <li><h3>Pásala a Aplicaciones</h3><p>Arrástrala antes de abrirla: desde Descargas no se puede actualizar sola.</p></li>
+      <li><h3>Ábrela</h3><p>La primera vez, el Mac pregunta si quieres abrir una app descargada de internet. Toca «Abrir».</p></li>
+    </ol>
+  </section>
+
+  <section class="paso-guia" id="actualizaciones">
+    <h2>Cómo se actualiza</h2>
+    <p>Cuando sale una versión nueva, la caja la baja mientras vendes y te avisa arriba, en amarillo. Tocas «Actualizar ahora» y vuelve a abrir en unos segundos. Si no lo haces, se instala la próxima vez que la abras.</p>
+    <p>Nunca se cierra sola en medio de una venta, y todo lo guardado sigue igual.</p>
+  </section>
+
+  <section class="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    {faq.map(([q, a]) => (<details><summary>{q}</summary><p>{a}</p></details>))}
+  </section>
+
+  <section class="montaje">
+    <div>
+      <h2>Ya la instalaste, ¿y ahora?</h2>
+      <p>Un administrador entra una vez y dice qué caja es ese computador. La guía lo muestra paso a paso.</p>
+      <p class="otra">¿Todavía no usas Contapp? <a href={REGISTRO}>Pruébalo 15 días gratis</a></p>
+    </div>
+    <div class="montaje-accion">
+      <a class="boton claro" href="/caja/guia/">Ver la guía</a>
+      <a class="enlace" href={`${WHATSAPP_LINK}?text=${encodeURIComponent('Hola, necesito ayuda para instalar Contapp Caja.')}`} target="_blank" rel="noopener">Pedir ayuda por WhatsApp</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // En el computador donde se va a instalar, su descarga queda de primera y la otra pasa a segundo plano.
+  const agente = navigator.userAgent;
+  const este = agente.includes('Windows') ? 'windows' : agente.includes('Macintosh') && navigator.maxTouchPoints < 2 ? 'mac' : '';
+  if (este) document.querySelector('.descargas')?.setAttribute('data-este', este);
+</script>
