@@ -55,7 +55,6 @@ export const MIDE = META_PIXEL_ID !== '' || GA4_ID !== '';
  * ninguno al apagar el modo.
  */
 export const PENDIENTES = [
-  'Si los precios de los planes incluyen IVA.',
   'Detalle de «Te montamos la tienda»: qué incluye el montaje y en cuánto tiempo.',
   'Número de WhatsApp de ventas que abrirá el botón de la portada.',
   'Revisión del contador de la copy de facturación electrónica (qué se afirma ante la DIAN).',

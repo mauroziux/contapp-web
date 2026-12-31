@@ -28,7 +28,7 @@ const ofertas = PLANES.map((p) => ({
   availability: 'https://schema.org/InStock',
   areaServed: 'CO',
   url: `${SITIO}/#planes`,
-  priceSpecification: { '@type': 'UnitPriceSpecification', price: p.mes, priceCurrency: 'COP', unitCode: 'MON', valueAddedTaxIncluded: false },
+  priceSpecification: { '@type': 'UnitPriceSpecification', price: p.mes, priceCurrency: 'COP', unitCode: 'MON', valueAddedTaxIncluded: true },
 }));
 
 /** Quién es Contapp y qué sitio es este: va en todas las páginas. */
