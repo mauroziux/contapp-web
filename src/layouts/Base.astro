@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Iconos from '../components/Iconos.astro';
 import Medicion from '../components/Medicion.astro';
 import { BORRADOR, FAQ, MIDE, PENDIENTES } from '../config/site';
 import { esquemaInicio, SITIO } from '../config/esquema';
@@ -50,8 +51,7 @@ const versiones = [
     <meta property="og:description" content={descripcion} />
     <meta property="og:image" content={SITIO + imagen} />
     <meta property="og:locale" content="es_CO" />
-    <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
+    <Iconos />
     <meta name="theme-color" content="#0b4f5c" />
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
