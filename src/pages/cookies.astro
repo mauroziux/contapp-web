@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Iconos from '../components/Iconos.astro';
 import { BORRADOR, GA4_ID, META_PIXEL_ID, MIDE } from '../config/site';
 const quienes = [GA4_ID && 'Google', META_PIXEL_ID && 'Meta'].filter(Boolean);
 const privacidad = 'https://app.contapp.com.co/legal/privacidad';
@@ -14,7 +15,7 @@ const privacidad = 'https://app.contapp.com.co/legal/privacidad';
     <meta name="description" content="Qué cookies usa contapp.com.co, para qué y cómo cambiar tu respuesta." />
     {(BORRADOR || !MIDE) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href="https://contapp.com.co/cookies/" />
-    <link rel="icon" type="image/png" href="/favicons/favicon-32x32.png" sizes="32x32" />
+    <Iconos />
     <meta name="theme-color" content="#0b4f5c" />
     <link rel="preconnect" href="https://fonts.bunny.net" crossorigin />
     <link rel="stylesheet" href="https://fonts.bunny.net/css?family=bricolage-grotesque:600,700,800|figtree:400,500,600,700&display=swap" />

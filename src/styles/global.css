@@ -131,6 +131,11 @@ footer { background: var(--petroleo); color: #fff; padding-block: 3rem; display:
 }
 
 @media (max-width: 40rem) {
+  /* Una sola fila y alto fijo: si el menú baja a otra fila mientras carga la letra, toda la página salta. */
+  .barra { flex-wrap: nowrap; gap: 0.75rem; min-height: 5.4rem; }
+  .barra .marca { flex: 0 1 8.5rem; min-width: 0; }
+  .barra .marca img { display: block; }
+  .barra nav { flex-wrap: nowrap; gap: 0.9rem; white-space: nowrap; }
   .barra nav a:not(.boton):not([href*='login']) { display: none; }
   .matriz { padding: 1rem; }
   .matriz table { border-spacing: 0.25rem; }
