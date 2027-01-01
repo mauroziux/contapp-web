@@ -1,0 +1,138 @@
+---
+/**
+ * Demostración de una venta en cualquier negocio: tocas un producto, entra a la
+ * tirilla y baja del inventario. Los productos y los precios son de ejemplo.
+ */
+type Producto = {
+  nombre: string;
+  precio: number;
+  hay: number;
+  /** Cuánto se vende por toque. Contapp acepta medias libras y metros con decimales. */
+  paso?: number;
+};
+const negocios: { nombre: string; productos: Producto[] }[] = [
+  { nombre: 'Minimercado', productos: [
+    { nombre: 'Gaseosa 1,5 L', precio: 6500, hay: 24 },
+    { nombre: 'Queso, libra', precio: 11000, hay: 8, paso: 0.5 },
+    { nombre: 'Cubeta de huevos', precio: 19500, hay: 6 },
+    { nombre: 'Jabón de loza', precio: 4200, hay: 15 },
+  ] },
+  { nombre: 'Ferretería', productos: [
+    { nombre: 'Bombillo LED', precio: 7900, hay: 40 },
+    { nombre: 'Cable, metro', precio: 3200, hay: 85, paso: 2.5 },
+    { nombre: 'Pintura, galón', precio: 62000, hay: 5 },
+    { nombre: 'Cinta aislante', precio: 4500, hay: 18 },
+  ] },
+  { nombre: 'Belleza', productos: [
+    { nombre: 'Champú', precio: 24900, hay: 12 },
+    { nombre: 'Esmalte rojo', precio: 6900, hay: 9 },
+    { nombre: 'Tinte castaño', precio: 18500, hay: 7 },
+    { nombre: 'Crema de manos', precio: 12400, hay: 14 },
+  ] },
+];
+const numero = (n: number) => n.toLocaleString('es-CO');
+---
+
+<div class="matriz venta" id="venta" data-negocios={JSON.stringify(negocios)}>
+  <div class="matriz-cabeza">
+    <div>
+      <h2>Haz una venta</h2>
+      <p>Toca un producto y mira el inventario.</p>
+    </div>
+    <div class="tiendas" role="group" aria-label="Tipo de negocio">
+      {negocios.map((n, i) => <button type="button" data-negocio={i} aria-pressed={i === 0 ? 'true' : 'false'}>{n.nombre}</button>)}
+    </div>
+  </div>
+  <div class="venta-cuerpo">
+    <div class="estante">
+      {negocios[0].productos.map((p, i) => (
+        <button type="button" class="producto" data-producto={i}>
+          <span class="producto-nombre">{p.nombre}</span>
+          <b>${numero(p.precio)}</b>
+          <span class="queda">Quedan {numero(p.hay)}</span>
+        </button>
+      ))}
+    </div>
+    <div class="tirilla">
+      <p class="tirilla-titulo">Venta de ejemplo</p>
+      <ul id="tirilla-lineas"></ul>
+      <p class="tirilla-total"><span>Total</span> <b id="tirilla-total">$0</b></p>
+    </div>
+  </div>
+  <div class="venta-pie">
+    <p class="aviso" id="venta-aviso" aria-live="polite">Empieza por cualquiera.</p>
+    <button type="button" class="reiniciar" id="venta-nueva">Nueva venta</button>
+  </div>
+</div>
+
+<script>
+  type Producto = { nombre: string; precio: number; hay: number; paso?: number };
+  const raiz = document.getElementById('venta')!;
+  const negocios: { nombre: string; productos: Producto[] }[] = JSON.parse(raiz.dataset.negocios!);
+  const botones = Array.from(raiz.querySelectorAll<HTMLButtonElement>('.producto'));
+  const lineas = document.getElementById('tirilla-lineas')!;
+  const aviso = document.getElementById('venta-aviso')!;
+  const numero = (n: number) => n.toLocaleString('es-CO');
+  /** «Queso, libra» entra a la tirilla como «Queso». */
+  const corto = (p: Producto) => p.nombre.split(', ')[0];
+  let actual = 0;
+  let hay = negocios.map((n) => n.productos.map((p) => p.hay));
+  let vendido: number[] = [];
+
+  function pintar() {
+    const { productos } = negocios[actual];
+    botones.forEach((b, i) => {
+      const queda = hay[actual][i];
+      b.querySelector('.producto-nombre')!.textContent = productos[i].nombre;
+      b.querySelector('b')!.textContent = `$${numero(productos[i].precio)}`;
+      const texto = b.querySelector('.queda')!;
+      texto.textContent = queda === 0 ? 'Agotado' : `Quedan ${numero(queda)}`;
+      texto.classList.toggle('pocas', queda <= 3);
+    });
+    lineas.replaceChildren(...productos.flatMap((p, i) => {
+      if (!vendido[i]) return [];
+      const li = document.createElement('li');
+      const nombre = document.createElement('span');
+      nombre.textContent = `${numero(vendido[i])} × ${corto(p)}`;
+      const valor = document.createElement('b');
+      valor.textContent = `$${numero(vendido[i] * p.precio)}`;
+      li.append(nombre, valor);
+      return [li];
+    }));
+    document.getElementById('tirilla-total')!.textContent = `$${numero(productos.reduce((t, p, i) => t + (vendido[i] ?? 0) * p.precio, 0))}`;
+  }
+
+  function vender(i: number) {
+    const producto = negocios[actual].productos[i];
+    const { paso = 1 } = producto;
+    if (hay[actual][i] < paso) {
+      aviso.textContent = `${corto(producto)}: no queda. Toca reponer.`;
+      return;
+    }
+    hay[actual][i] -= paso;
+    vendido[i] = (vendido[i] ?? 0) + paso;
+    pintar();
+    aviso.textContent = `${corto(producto)}: quedan ${numero(hay[actual][i])}.`;
+  }
+
+  botones.forEach((b, i) => b.addEventListener('click', () => vender(i)));
+
+  raiz.querySelectorAll<HTMLButtonElement>('[data-negocio]').forEach((b) => b.addEventListener('click', () => {
+    actual = Number(b.dataset.negocio);
+    raiz.querySelectorAll('[data-negocio]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    vendido = [];
+    aviso.textContent = 'Empieza por cualquiera.';
+    pintar();
+  }));
+
+  document.getElementById('venta-nueva')!.addEventListener('click', () => {
+    hay = negocios.map((n) => n.productos.map((p) => p.hay));
+    vendido = [];
+    aviso.textContent = 'Empieza por cualquiera.';
+    pintar();
+  });
+
+  // Una venta empezada se entiende sola; una tirilla vacía, no.
+  vender(0);
+  vender(1);
+</script>

@@ -1,0 +1,154 @@
+---
+import PaginaTienda from '../components/PaginaTienda.astro';
+import Venta from '../components/Venta.astro';
+import { ADICIONALES, PLANES, precioAdicional } from '../config/site';
+import type { Pregunta } from '../config/esquema';
+
+const pesos = (n: number) => '$' + n.toLocaleString('es-CO');
+const desde = pesos(PLANES[0].mes);
+const certificado = precioAdicional(ADICIONALES.find((a) => a.clave === 'certificado')!);
+const registro = (plan: string) => `https://app.contapp.com.co/register?plan=${plan}&period=monthly`;
+
+// 5 UVT de 2027 (Resolución DIAN 000045 de 2026, $55.673). Cambia cada enero.
+const CINCO_UVT = pesos(5 * 55_673);
+
+const dialogos: Pregunta[] = [
+  ['¿Me lo anotas?', 'Le vendes a crédito, registras cada abono y ves qué ventas siguen sin pagar. Sin cuaderno.'],
+  ['Deme libra y media', 'Vendes por unidad, por kilo o por libra de 500 gramos. Contapp calcula el precio y descuenta esa cantidad.'],
+  ['¿Cuánto le debo?', 'Escaneas el código que ya trae cada producto y el total queda listo. Si no tiene código, lo buscas por nombre.'],
+  ['¿Me da factura electrónica?', 'Va a la DIAN con los datos de la venta. No la digitas otra vez en otro programa.'],
+];
+
+const sirve = [
+  ['Minimercado o tienda de barrio', true],
+  ['Licorera y cigarrería', true],
+  ['Ferretería y repuestos', true],
+  ['Suplementos y belleza', true],
+  ['Papelería y miscelánea', true],
+  ['Ropa y calzado', true],
+  ['Restaurante con mesas y comandas', false],
+  ['Droguería que controla lotes y vencimientos', false],
+] as const;
+
+const pasos = [
+  { titulo: 'Creas tu cuenta', texto: 'Con tu correo o con Google. Desde ahí tienes 15 días de prueba gratis.' },
+  { titulo: 'Subes tus productos', texto: 'Uno por uno o desde la plantilla de Excel, con código, nombre, precio, costo y cantidad.' },
+  { titulo: 'Abres la caja', texto: 'Escribes con cuánto efectivo empiezas. Cada cajero entra con su usuario.' },
+  { titulo: 'Vendes', texto: 'Escaneas, cobras y el inventario baja. Al cerrar, Contapp te dice si falta o sobra plata.' },
+];
+
+const faq: Pregunta[] = [
+  ['¿Cuánto cuesta el sistema POS de Contapp?', `Desde ${desde} al mes con IVA incluido, para una tienda y dos usuarios. El certificado de firma digital para facturar va incluido si pagas el año; en el plan mensual cuesta ${certificado} al año.`],
+  ['¿Qué equipos necesito?', 'El computador, la tableta o el celular que ya tienes, con internet. Con un lector de código de barras vendes más rápido. Si tienes impresora o cajón, escríbenos la marca y el modelo y lo revisamos contigo.'],
+  ['¿La factura electrónica sale en todas las ventas?', `Cuando una venta llega a 5 UVT (${CINCO_UVT} antes de impuestos en 2027), Contapp la envía sola a la DIAN. En una venta menor la envías tú desde la venta, con un botón. Antes hay que dejar lista la habilitación de tu empresa ante la DIAN.`],
+  ['¿Puedo tener un precio al detal y otro al por mayor?', 'Sí. Cada producto tiene hasta tres precios. Le pones a cada cliente la lista que le toca y al venderle sale ese precio.'],
+  ['¿Sirve si tengo más de una tienda?', 'Sí. El plan Empresarial trae dos tiendas y el Franquicias, tres. Cada una tiene su inventario y su caja, y pasas productos de una a otra.'],
+  ['¿Tengo que firmar un contrato largo?', 'No. Pagas por mes o por año y pruebas 15 días antes de pagar.'],
+];
+
+// Ejemplo del cierre: lo que debe haber = base + ventas en efectivo − gastos pagados de la caja.
+const caja = { base: 150_000, ventas: 612_300, gasto: 38_000, contado: 720_300 };
+const debeHaber = caja.base + caja.ventas - caja.gasto;
+---
+
+<PaginaTienda
+  ruta="/sistema-pos/"
+  nombre="Sistema POS"
+  titulo="Sistema POS con inventario para tu negocio | Contapp"
+  descripcion={`Sistema POS para negocios en Colombia: vende, cobra, descuenta el inventario y emite factura electrónica DIAN. Desde ${desde} al mes, IVA incluido.`}
+  paraQuien="Para negocios que venden productos en Colombia"
+  h1="Sistema POS que descuenta el inventario en cada venta"
+  entrada={`Escaneas, cobras y lo vendido sale del inventario. Al cerrar sabes cuánta plata debe haber en la caja. Desde ${desde} al mes, IVA incluido.`}
+  planes="#precios"
+  mostrador={{ titulo: 'Lo que oyes todos los días', dialogos }}
+  faq={faq}
+  cierre={{ titulo: 'Pruébalo con veinte productos', texto: 'Carga los que más vendes, abre la caja y registra las ventas de un día. Si te sirve, te ayudamos a subir el resto.' }}
+  otra={{ href: '/tiendas-de-ropa/', pregunta: '¿Vendes ropa?', enlace: 'Mira el inventario por talla y color' }}
+>
+  <Venta slot="ejemplo" />
+
+  <section class="contraste sin-internet" id="negocios">
+    <div>
+      <h2>Para qué negocios sirve, y para cuáles no</h2>
+      <p>Contapp es para quien compra productos, los guarda y los vende en un mostrador: una tienda o varias.</p>
+      <p>No maneja mesas, comandas de cocina, citas ni fechas de vencimiento. Si tu negocio depende de eso, te conviene otro programa.</p>
+    </div>
+    <table class="planilla">
+      <thead><tr><th scope="col">Tu negocio</th><th scope="col">¿Sirve?</th></tr></thead>
+      <tbody>
+        {sirve.map(([negocio, si]) => (<tr class:list={[{ agotado: !si }]}><th scope="row">{negocio}</th><td>{si ? 'Sí' : 'No'}</td></tr>))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="vender" id="vender">
+    <div>
+      <h2>Cobras como te paguen y cuadras al cerrar</h2>
+      <dl>
+        <div><dt>Efectivo, tarjeta, Nequi o varios a la vez</dt><dd>Contapp calcula el cambio y anota con qué te pagaron. Nequi, Daviplata y las demás las agregas en Formas de pago.</dd></div>
+        <div><dt>Los gastos también cuentan</dt><dd>El domicilio o la bolsa de hielo que pagaste de la caja se resta del efectivo que debe haber.</dd></div>
+        <div><dt>Ves el descuadre el mismo día</dt><dd>Escribes cuánto contaste y aparece si falta o sobra, turno por turno.</dd></div>
+      </dl>
+      <p class="aclara">La tarjeta la pasas por tu datáfono, como siempre. En Contapp queda registrado el pago.</p>
+    </div>
+    <div class="muestras">
+      <img class="cobro" src="/capturas/cobro.jpg" alt="Ventana de pago de Contapp con efectivo, tarjetas y crédito, el total, lo que falta y el cambio" width="788" height="458" loading="lazy" decoding="async" />
+      <table class="planilla">
+        <caption>Ejemplo del cierre de un turno</caption>
+        <tbody>
+          <tr><th scope="row">Abriste con</th><td>{pesos(caja.base)}</td></tr>
+          <tr><th scope="row">Vendiste en efectivo</th><td>{pesos(caja.ventas)}</td></tr>
+          <tr><th scope="row">Pagaste gastos</th><td>−{pesos(caja.gasto)}</td></tr>
+          <tr class="suma"><th scope="row">Debe haber</th><td>{pesos(debeHaber)}</td></tr>
+          <tr><th scope="row">Contaste</th><td>{pesos(caja.contado)}</td></tr>
+          <tr class="agotado"><th scope="row">Faltan</th><td>{pesos(debeHaber - caja.contado)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="como" id="empezar">
+    <h2>De cero a tu primera venta</h2>
+    <ol>
+      {pasos.map((p) => (<li><h3>{p.titulo}</h3><p>{p.texto}</p></li>))}
+    </ol>
+  </section>
+
+  <section class="incluye" id="informes">
+    <h2>Lo que sabes sin preguntarle a nadie</h2>
+    <dl>
+      <div><dt>Qué hay que pedir</dt><dd>Le pones un mínimo a cada producto y el informe te muestra los que quedaron por debajo.</dd></div>
+      <div><dt>Cuánto ganaste</dt><dd>Ventas, costo de lo vendido y gastos del mes, en un solo informe.</dd></div>
+      <div><dt>Quién te debe</dt><dd>Las ventas a crédito que siguen sin pagar y lo que ya te abonaron.</dd></div>
+      <div><dt>Qué se vende y qué no</dt><dd>Lo que salió por producto, por tienda y por fechas.</dd></div>
+      <div><dt>Quién vendió</dt><dd>Las ventas de cada vendedor, con las devoluciones descontadas.</dd></div>
+      <div><dt>A cuánto compraste</dt><dd>Registras la compra, sube el inventario y queda el costo de cada producto.</dd></div>
+    </dl>
+  </section>
+
+  <section class="contraste sin-internet" id="sin-internet">
+    <div>
+      <h2>Si se va el internet, la caja sigue</h2>
+      <p>Instala Contapp Caja en el computador donde cobras, con Windows o Mac. Vendes hasta 24 horas seguidas sin conexión y las ventas se envían cuando vuelve.</p>
+      <p>No tiene costo aparte. <a href="/caja/">Mira cómo funciona</a></p>
+    </div>
+    <img src="/caja/sin-internet.jpg" alt="Contapp Caja sin conexión, con una venta en curso" width="1280" height="800" loading="lazy" decoding="async" />
+  </section>
+
+  <section class="planes" id="precios">
+    <h2>Precios</h2>
+    <p class="prueba">Inventario, factura electrónica y la caja sin internet vienen en los tres planes. Empiezas con 15 días de prueba gratis.</p>
+    <div class="lista-planes">
+      {PLANES.map((p) => (
+        <article class="plan">
+          <h3>{p.nombre}</h3>
+          <p class="para">{p.para}</p>
+          <p class="valor"><b>{pesos(p.mes)}</b> <span>al mes</span></p>
+          <ul>{p.incluye.slice(0, 2).map((x) => <li>{x}</li>)}</ul>
+          <a class="boton" href={registro(p.id)}>Probar 15 días gratis</a>
+        </article>
+      ))}
+    </div>
+    <p class="nota-certificado">Todos los precios incluyen IVA. <a href="/#planes">Ver todo lo que trae cada plan</a></p>
+  </section>
+</PaginaTienda>
