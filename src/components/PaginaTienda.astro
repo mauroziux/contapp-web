@@ -1,6 +1,7 @@
 ---
 /**
- * Página para un tipo de tienda: portada con su propio ejemplo, lo que preguntan
+ * Página para un tipo de tienda: portada con su propio ejemplo (las tallas, o el
+ * que llegue en el slot `ejemplo`), lo que preguntan
  * los clientes en el mostrador, el contenido de la página (slot), preguntas
  * frecuentes y cierre.
  *
@@ -22,13 +23,15 @@ interface Props {
   paraQuien: string;
   h1: string;
   entrada: string;
+  /** A dónde lleva «Ver planes y precios». */
+  planes?: string;
   matriz?: ComponentProps<typeof Matriz>;
   mostrador: { titulo: string; dialogos: ReadonlyArray<Pregunta> };
   faq: ReadonlyArray<Pregunta>;
   cierre: { titulo: string; texto: string };
   otra: { href: string; pregunta: string; enlace: string };
 }
-const { ruta, nombre, titulo, descripcion, paraQuien, h1, entrada, matriz = {}, mostrador, faq, cierre, otra } = Astro.props;
+const { ruta, nombre, titulo, descripcion, paraQuien, h1, entrada, planes = '/#planes', matriz = {}, mostrador, faq, cierre, otra } = Astro.props;
 ---
 
 <Base ruta={ruta} titulo={titulo} descripcion={descripcion} esquema={esquemaPagina({ ruta, nombre, titulo, descripcion, faq })}>
@@ -39,10 +42,10 @@ const { ruta, nombre, titulo, descripcion, paraQuien, h1, entrada, matriz = {}, 
       <p class="entrada">{entrada}</p>
       <div class="acciones">
         <a class="boton" href={REGISTRO}>Probar 15 días gratis</a>
-        <a class="enlace" href="/#planes">Ver planes y precios</a>
+        <a class="enlace" href={planes}>Ver planes y precios</a>
       </div>
     </div>
-    <Matriz {...matriz} />
+    <slot name="ejemplo"><Matriz {...matriz} /></slot>
   </section>
 
   <section class="mostrador">
