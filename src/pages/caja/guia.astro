@@ -6,13 +6,15 @@ import { esquemaPagina } from '../../config/esquema';
 const ruta = '/caja/guia/';
 const nombre = 'Guía de Contapp Caja';
 const titulo = 'Cómo usar Contapp Caja: guía con pantallazos';
-const descripcion = 'Instalar la caja, abrir el turno, vender con y sin internet, registrar gastos, anular una venta y cerrar. Cada paso con su pantallazo.';
-const indice = [['instalar', 'Instalar'], ['abrir', 'Abrir'], ['vender', 'Vender'], ['sin-internet', 'Sin internet'], ['gastos', 'Gastos'], ['anular', 'Anular'], ['cerrar', 'Cerrar'], ['en-contapp', 'En Contapp'], ['ayuda', 'Si algo pasa']] as const;
+const descripcion = 'Instalar la caja, abrir el turno, vender con y sin internet, registrar gastos, recibir una devolución, anular una venta y cerrar. Cada paso con su pantallazo.';
+const indice = [['instalar', 'Instalar'], ['abrir', 'Abrir'], ['vender', 'Vender'], ['sin-internet', 'Sin internet'], ['gastos', 'Gastos'], ['devolver', 'Devolver'], ['anular', 'Anular'], ['cerrar', 'Cerrar'], ['en-contapp', 'En Contapp'], ['ayuda', 'Si algo pasa']] as const;
 const ayuda = [
   ['Dice «Sin conexión» y sí hay internet', 'Sigue vendiendo. La caja vuelve a intentarlo sola y el aviso cambia a «En línea».'],
   ['Un producto no aparece en la caja', 'Revisa que tenga existencias en esa tienda. Si la caja avisó que hay productos con datos que no entiende, escríbele a soporte: los demás se siguen vendiendo.'],
   ['Se dañó el computador', 'Instala la caja en otro, entra como administrador, escoge la misma caja y toca «Usarla en este computador». El turno abierto continúa ahí. Lo que el computador dañado no alcanzó a enviar sigue guardado en él.'],
   ['Un usuario no puede vender', 'Revisa en Contapp que tenga permiso para crear ventas.'],
+  ['Un cajero dejó ventas sin enviar y ya no trabaja aquí', 'Entra con otro usuario en la misma caja: las envía sola, a nombre de quien las hizo.'],
+  ['No sé qué versión tengo', 'La dice la pantalla de entrada. Con la sesión abierta, toca el botón de la impresora.'],
   ['Hay una versión nueva', 'No tienes que hacer nada: la caja la baja sola y la instala cuando la cierras, o cuando lleva diez minutos sin usarse. Tus ventas y tu configuración se conservan.'],
 ] as const;
 ---
@@ -59,12 +61,13 @@ const ayuda = [
       <figure><img src="/caja/pagar.jpg" width="1280" height="800" loading="lazy" alt="Pago en efectivo de $200.000 por una venta de $179.800, con cambio de $20.200" /><figcaption>El cliente entrega $200.000 y el cambio es $20.200.</figcaption></figure>
       <figure><img src="/caja/guardada.jpg" width="1280" height="800" loading="lazy" alt="Venta guardada con su número y el cambio de $20.200" /><figcaption>Venta guardada, con su número y el cambio a la vista.</figcaption></figure>
       <figure><img src="/caja/buscar.jpg" width="1280" height="800" loading="lazy" alt="Búsqueda de «vestido» que encuentra el Vestido Midi" /><figcaption>Basta una parte del nombre, con o sin tildes.</figcaption></figure>
-      <figure><img src="/caja/descuento.jpg" width="1280" height="800" loading="lazy" alt="Descuento de $10.000 sobre $125.000" /><figcaption>El descuento se escribe en pesos y se reparte entre los productos. Se guarda como porcentaje, así que puede variar un poco.</figcaption></figure>
+      <figure><img src="/caja/descuento.jpg" width="1280" height="800" loading="lazy" alt="Descuento de $10.000 sobre $125.000, con botones de 5, 10, 15 y 20 %" /><figcaption>El descuento va de un toque (5, 10, 15 o 20 %) o en pesos. No se aplica a los productos que ya están en oferta.</figcaption></figure>
     </div>
     <dl>
       <div><dt>Cambiar cliente</dt><dd>Toca «Consumidor Final» para buscar un cliente o crear uno nuevo.</dd></div>
       <div><dt>Aparcar</dt><dd>Deja una venta a medias para atender a otra persona y la retomas después.</dd></div>
       <div><dt>Otro producto</dt><dd>Cobra algo que no está en tu lista, con su nombre y su precio.</dd></div>
+      <div><dt>Enviar el recibo</dt><dd>Al guardar la venta, toca «PDF», «WhatsApp» o «Correo». Después lo encuentras en «Ventas».</dd></div>
     </dl>
   </section>
 
@@ -77,30 +80,48 @@ const ayuda = [
       <figure><img src="/caja/por-enviar.jpg" width="1280" height="800" loading="lazy" alt="Ventas de hoy con tres operaciones por enviar" /><figcaption>El reloj marca lo que está pendiente.</figcaption></figure>
       <figure><img src="/caja/enviadas.jpg" width="1280" height="800" loading="lazy" alt="Las mismas ventas ya registradas y cero por enviar" /><figcaption>Vuelve el internet, la caja las envía sola y quedan «Registradas».</figcaption></figure>
     </div>
-    <p class="nota-guia"><strong>Para esto sí necesitas internet:</strong> vender a crédito o con notas crédito, y entrar por primera vez en un computador. El datáfono usa su propia conexión: confirma que aprobó el pago antes de guardar la venta.</p>
+    <p class="nota-guia"><strong>Para esto sí necesitas internet:</strong> vender a crédito o con notas crédito, recibir devoluciones y abonos, y entrar por primera vez en un computador. El datáfono usa su propia conexión: confirma que aprobó el pago antes de guardar la venta.</p>
   </section>
 
   <section class="paso-guia" id="gastos">
-    <h2>Registra lo que sale del cajón</h2>
-    <p>Toca «Gasto», escoge la categoría y cómo se pagó, y escribe el concepto y el valor. Si lo pagaste en efectivo, se resta de lo que debe haber al cerrar.</p>
-    <div class="fotos"><figure class="ancha"><img src="/caja/gasto.jpg" width="1280" height="800" loading="lazy" alt="Gasto de domicilios por $12.000 pagado en efectivo" /></figure></div>
+    <h2>Registra lo que sale y lo que entra</h2>
+    <p>Toca «Gasto», escoge la categoría y cómo se pagó, y escribe el concepto y el valor. Si lo pagaste en efectivo, se resta de lo que debe haber al cerrar. Si entra dinero que no es de una venta, como base para vueltos, toca «Caja» y «Registrar ingreso».</p>
+    <div class="fotos">
+      <figure><img src="/caja/gasto.jpg" width="1280" height="800" loading="lazy" alt="Gasto de domicilios por $12.000 pagado en efectivo" /><figcaption>Un gasto de $12.000 en efectivo.</figcaption></figure>
+      <figure><img src="/caja/estado.jpg" width="1280" height="800" loading="lazy" alt="Estado de caja: efectivo que debe haber, ventas en efectivo, gastos y lo recibido con Visa" /><figcaption>«Caja» muestra en cualquier momento cuánto efectivo debe haber y por qué.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="paso-guia" id="devolver">
+    <h2>Recibe una devolución o un abono</h2>
+    <p>Toca «Ventas» y «Buscar otra venta». Salen las de toda la tienda, también las de otra caja o de otro día. Necesitas internet.</p>
+    <dl>
+      <div><dt>Devolver</dt><dd>Escoge la venta, marca cuánto vuelve de cada producto y confirma. La caja dice cuánto entregar. Lo devuelto regresa al inventario y queda la nota crédito.</dd></div>
+      <div><dt>Abonar</dt><dd>Toca «Solo las que deben», escoge la venta y escribe cuánto te pagan.</dd></div>
+      <div><dt>Corregir el pago</dt><dd>Si cobraste con Visa y marcaste efectivo, cámbialo antes de cerrar el turno.</dd></div>
+      <div><dt>Copia del recibo</dt><dd>Sirve para cualquier venta. Si tiene factura electrónica, lleva el código QR de la DIAN.</dd></div>
+    </dl>
+    <div class="fotos">
+      <figure><img src="/caja/devolver.jpg" width="1280" height="800" loading="lazy" alt="Devolución de un Jean Recto de $119.900 de una venta de ayer" /><figcaption>Vuelve una prenda de una venta de ayer.</figcaption></figure>
+      <figure><img src="/caja/abonar.jpg" width="1280" height="800" loading="lazy" alt="Abono de $50.000 a una venta que debe $139.900" /><figcaption>Un abono de $50.000 a una venta a crédito.</figcaption></figure>
+    </div>
   </section>
 
   <section class="paso-guia" id="anular">
     <h2>Anula una venta según dónde esté</h2>
     <dl>
       <div><dt>Todavía no se ha enviado</dt><dd>En la caja, toca «Ventas», escoge la venta, toca «Anular venta» y escribe el motivo.</dd></div>
-      <div><dt>Ya está registrada</dt><dd>Se anula en Contapp, desde Ventas. La caja te lo recuerda en la misma venta.</dd></div>
+      <div><dt>Ya está registrada</dt><dd>Se anula en Contapp, desde Ventas. Si solo vuelve una prenda, recíbela como devolución en la caja.</dd></div>
     </dl>
     <div class="fotos"><figure class="ancha"><img src="/caja/anular.jpg" width="1280" height="800" loading="lazy" alt="Anular una venta pendiente con el motivo «El cliente se arrepintió»" /></figure></div>
   </section>
 
   <section class="paso-guia" id="cerrar">
     <h2>Cierra el turno contando de nuevo</h2>
-    <p>Toca «Cerrar caja», cuenta el efectivo del cajón y escribe el total. La caja no te dice cuánto debería haber, para que el conteo sea real. Si cierras con $0, te pide confirmar.</p>
+    <p>Toca «Caja» y «Contar y cerrar caja». Cuenta el efectivo del cajón y escribe el total: la caja te dice si cuadra, si falta o si sobra. El informe de ventas del turno también sale ahí, en papel o en PDF.</p>
     <div class="fotos">
-      <figure><img src="/caja/cerrar.jpg" width="1280" height="800" loading="lazy" alt="Cerrar Caja 1 con $563.500 contados" /><figcaption>El botón repite el total que escribiste.</figcaption></figure>
-      <figure><img src="/caja/cerrada.jpg" width="1280" height="800" loading="lazy" alt="Aviso de caja cerrada con $563.500 contados" /><figcaption>El aviso amarillo confirma el cierre.</figcaption></figure>
+      <figure><img src="/caja/cerrar.jpg" width="1280" height="800" loading="lazy" alt="Cerrar Caja 1 con $563.500 contados, y el aviso «La caja cuadra»" /><figcaption>Debe haber $563.500 y eso contaste: la caja cuadra.</figcaption></figure>
+      <figure><img src="/caja/cerrada.jpg" width="1280" height="800" loading="lazy" alt="Caja cerrada con $563.500, con botones para imprimir, guardar en PDF y ver el informe" /><figcaption>Aquí imprimes el cierre, lo guardas en PDF o ves el informe del turno.</figcaption></figure>
     </div>
   </section>
 
